@@ -2,7 +2,9 @@ using UnityEngine;
 
 public class GoalTrigger : MonoBehaviour
 {
+    [Header("References")]
     [SerializeField] private GameObject clearPanel;
+    [SerializeField] private LockedDoor lockedDoor;
 
     private bool isCleared = false;
 
@@ -12,6 +14,11 @@ public class GoalTrigger : MonoBehaviour
         if (clearPanel != null)
         {
             clearPanel.SetActive(false);
+        }
+
+        if (lockedDoor == null)
+        {
+            Debug.LogError("GoalTriggerにLockedDoorが設定されていません。");
         }
     }
 
@@ -23,6 +30,7 @@ public class GoalTrigger : MonoBehaviour
             return;
         }
 
+
         //接触したオブジェクトがプレイヤーかどうかを判定
         PlayerMovement player = other.GetComponent<PlayerMovement>();
 
@@ -30,6 +38,23 @@ public class GoalTrigger : MonoBehaviour
         {
             return;
         }
+
+
+        PlayerInventory inventory = other.GetComponent<PlayerInventory>();
+
+        if(inventory == null || !inventory.HasKey)
+        {
+            Debug.Log("GOAL LOCKED: KEY REQUIRED");
+            return;
+        }
+
+
+        if (lockedDoor == null || !lockedDoor.IsOpen)
+        {
+            Debug.Log("GOAL LOCKED: OPEN THE DOOR");
+            return;
+        }
+
 
         //クリア処理
         isCleared = true;
