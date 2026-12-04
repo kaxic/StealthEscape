@@ -20,6 +20,8 @@ public class EnemyHearing : MonoBehaviour
         {
             playerFootsteps.FootstepOccurred += OnFootstepOccurred;
         }
+
+        NoiseEventHub.NoiseEmitted += OnNoiseEmitted;
     }
 
     private void Start()
@@ -36,10 +38,22 @@ public class EnemyHearing : MonoBehaviour
         {
             playerFootsteps.FootstepOccurred -= OnFootstepOccurred;
         }
+
+        NoiseEventHub.NoiseEmitted -= OnNoiseEmitted;
     }
 
 
     private void OnFootstepOccurred(Vector3 soundPosition, float hearingRadius)
+    {
+        TryHearSound(soundPosition, hearingRadius, false);
+    }
+
+    private void OnNoiseEmitted(Vector3 soundPosition, float hearingRadius)
+    {
+        TryHearSound(soundPosition, hearingRadius, true);
+    }
+
+    private void TryHearSound(Vector3 soundPosition,float hearingRadius,bool isDecoy)
     {
         if (hearingRadius <= 0f)
         {
@@ -47,29 +61,28 @@ public class EnemyHearing : MonoBehaviour
         }
 
 
-        //足音からEnemyまでの方向を計算
         Vector3 toSound = soundPosition - transform.position;
         toSound.y = 0f;
 
-        //距離の2乗と半径の2乗を比較
         float sqrDistance = toSound.sqrMagnitude;
         float sqrRadius = hearingRadius * hearingRadius;
 
-        //範囲外なら何もしない
-        if (sqrDistance > sqrRadius)
+        if(sqrDistance > sqrRadius)
         {
             return;
         }
 
 
-        //足音を検知
         if (showDebugLog)
         {
-            float distance = toSound.magnitude;
+            string soundType = isDecoy ? "DECOY HEARD!" : "FOOTSTEP HEARD!";
 
-            Debug.Log("FOOTSTEP HEARD! " + 
-                "Distance = " + distance.ToString("F2") + " Range = " + hearingRadius + " Position = " + soundPosition);
+            Debug.Log(soundType +
+                "Distance = " + toSound.magnitude.ToString("F2") +
+                " Range = " + hearingRadius +
+                " Position = " + soundPosition);
         }
+
 
         FootstepHeard?.Invoke(soundPosition);
     }
