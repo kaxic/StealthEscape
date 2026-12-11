@@ -14,7 +14,7 @@ public class EnemyPatrol : MonoBehaviour
     [SerializeField] private EnemyVision enemyVision;
 
     //発見中の回転速度（度/秒）
-    [SerializeField] private float detectionTurnSpeed = 360f;
+    [SerializeField, Min(0f)] private float detectionTurnSpeed = 360f;
 
     private NavMeshAgent agent;
 
@@ -33,7 +33,7 @@ public class EnemyPatrol : MonoBehaviour
         //巡回地点が設定されているか確認
         if (waypoints == null || waypoints.Length == 0)
         {
-            Debug.LogWarning("巡回地点が設定されていません");
+            Debug.LogWarning("巡回地点が設定されていません", this);
             enabled = false;
             return;
         }
@@ -41,7 +41,7 @@ public class EnemyPatrol : MonoBehaviour
 
         if (playerMovement == null || enemyVision == null) 
         {
-            Debug.LogWarning("PlayerMovementまたはEnemyVisionが設定されていません");
+            Debug.LogWarning("PlayerMovementまたはEnemyVisionが設定されていません", this);
             enabled = false;
             return;
         }
@@ -49,7 +49,7 @@ public class EnemyPatrol : MonoBehaviour
         //EnemyがNavMesh上に配置されているか確認
         if (!agent.isOnNavMesh)
         {
-            Debug.LogWarning("EnemyがNavMesh上に配置されてません");
+            Debug.LogWarning("EnemyがNavMesh上に配置されてません", this);
             enabled = false;
             return;
         }
@@ -143,7 +143,7 @@ public class EnemyPatrol : MonoBehaviour
 
         if (target == null)
         {
-            Debug.LogWarning("巡回地点の参照がありません");
+            Debug.LogWarning("巡回地点の参照がありません", this);
             agent.ResetPath();
             agent.velocity = Vector3.zero;
             enabled = false;
@@ -156,7 +156,7 @@ public class EnemyPatrol : MonoBehaviour
 
         if (!success)
         {
-            Debug.LogWarning("到達できない巡回地点：" + target.name);
+            Debug.LogWarning("到達できない巡回地点：" + target.name, this);
 
             //巡回を停止
             enabled = false;

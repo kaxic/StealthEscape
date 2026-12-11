@@ -13,12 +13,15 @@ public class DecoyHUD : MonoBehaviour
     [SerializeField] private TextMeshProUGUI decoyThrowHintText;
 
 
+    private int? displayedRemaining;
+
+
     private void Awake()
     {
         if (playerMovement == null || playerDecoyThrower == null || 
             decoyCountText == null || decoyThrowHintText == null)
         {
-            Debug.LogError("DecoyHUDの参照が不足しています。");
+            Debug.LogError("DecoyHUDの参照が不足しています。", this);
 
             enabled = false;
             return;
@@ -39,11 +42,11 @@ public class DecoyHUD : MonoBehaviour
 
 
         int remaining = playerDecoyThrower.RemainingDecoys;
-        string countMessage = $"DECOY: {remaining}";
 
-        if (decoyCountText.text != countMessage)
+        if (displayedRemaining != remaining)
         {
-            decoyCountText.text = countMessage;
+            decoyCountText.text = $"DECOY: {remaining}";
+            displayedRemaining = remaining;
         }
 
         SetTextVisible(decoyCountText, true);

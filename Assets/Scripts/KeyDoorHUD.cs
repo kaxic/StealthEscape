@@ -19,7 +19,7 @@ public class KeyDoorHUD : MonoBehaviour
         if(playerMovement==null||playerInventory==null||lockedDoor==null
             || keyStatusText == null || doorHintText == null)
         {
-            Debug.LogError("KeyDoorHUDの参照が不足しています。");
+            Debug.LogError("KeyDoorHUDの参照が不足しています。", this);
 
             enabled = false;
             return;

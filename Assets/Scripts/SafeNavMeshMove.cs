@@ -3,16 +3,16 @@ using UnityEngine.AI;
 
 public static class SafeNavMeshMove
 {
-    //–Ú“I’n‚ª“’B‰Â”\‚Èê‡‚¾‚¯ˆÚ“®‚·‚é
+    //ç›®çš„åœ°ãŒåˆ°é”å¯èƒ½ãªå ´åˆã ã‘ç§»å‹•ã™ã‚‹
     public static bool TryMove(NavMeshAgent agent, Vector3 targetPosition)
     {
-        //Agent‚Ìó‘Ô‚ğŠm”F
+        //Agentã®çŠ¶æ…‹ã‚’ç¢ºèª
         if (agent == null || !agent.isOnNavMesh) 
         {
             return false;
         }
 
-        //–Ú“I’n•t‹ß‚ÉNavMesh‚ª‚ ‚é‚©Šm”F
+        //ç›®çš„åœ°ä»˜è¿‘ã«NavMeshãŒã‚ã‚‹ã‹ç¢ºèª
         bool found = NavMesh.SamplePosition(targetPosition, out NavMeshHit hit, 0.75f, agent.areaMask);
 
         if (!found)
@@ -21,20 +21,20 @@ public static class SafeNavMeshMove
             return false;
         }
 
-        //Œo˜H‚ğŒvZ
+        //çµŒè·¯ã‚’è¨ˆç®—
         NavMeshPath path = new NavMeshPath();
 
         bool hasPath = agent.CalculatePath(hit.position, path);
 
 
-        //Š®‘S‚ÈŒo˜H‚¾‚¯‚ğÌ—p
+        //å®Œå…¨ãªçµŒè·¯ã ã‘ã‚’æ¡ç”¨
         if (!hasPath || path.status != NavMeshPathStatus.PathComplete) 
         {
             StopAgent(agent);
             return false;
         }
 
-        //Šm”FÏ‚İ‚ÌŒo˜H‚ğİ’è
+        //ç¢ºèªæ¸ˆã¿ã®çµŒè·¯ã‚’è¨­å®š
         if (!agent.SetPath(path))
         {
             StopAgent(agent);
@@ -52,10 +52,10 @@ public static class SafeNavMeshMove
             return;
         }
 
-        //ŒÃ‚¢Œo˜H‚ğ”jŠü
+        //å¤ã„çµŒè·¯ã‚’ç ´æ£„
         agent.ResetPath();
 
-        //c‚Á‚Ä‚¢‚éˆÚ“®‘¬“x‚ğÁ‚·
+        //æ®‹ã£ã¦ã„ã‚‹ç§»å‹•é€Ÿåº¦ã‚’æ¶ˆã™
         agent.velocity = Vector3.zero;
     }
 }

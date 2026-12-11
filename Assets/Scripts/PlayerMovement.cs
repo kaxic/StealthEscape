@@ -5,15 +5,15 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
     [Header("Movement")]
-    [SerializeField] private float moveSpeed = 5f;       //通常の移動速度
-    [SerializeField] private float crouchSpeed = 2.5f;   //しゃがみ中の移動速度
+    [SerializeField, Min(0f)] private float moveSpeed = 5f;       //通常の移動速度
+    [SerializeField, Min(0f)] private float crouchSpeed = 2.5f;   //しゃがみ中の移動速度
     [SerializeField] private float gravity = -9.81f;
 
 
     [Header("Crouch")]
     [SerializeField] private Transform playerVisual;
-    [SerializeField] private float crouchHeight = 1.2f;
-    [SerializeField] private float heightChangeSpeed = 4f;
+    [SerializeField, Min(0.01f)] private float crouchHeight = 1.2f;
+    [SerializeField, Min(0f)] private float heightChangeSpeed = 4f;
 
 
     //立ち上がる時に確認する障害物のレイヤー
@@ -21,7 +21,9 @@ public class PlayerMovement : MonoBehaviour
 
 
     //しゃがみ中かどうか
-    public bool IsCrouching {  get; private set; }
+    public bool IsCrouching { get; private set; }
+
+    public float StandingMoveSpeed => moveSpeed;
 
 
     private CharacterController controller;
@@ -43,7 +45,7 @@ public class PlayerMovement : MonoBehaviour
         //Player本体を縮めないよう確認
         if (playerVisual == null || playerVisual == transform)
         {
-            Debug.LogError("PlayerVisualにはPlayerの子オブジェクトを設定してください");
+            Debug.LogError("PlayerVisualにはPlayerの子オブジェクトを設定してください", this);
             enabled = false;
             return;
         }
@@ -66,12 +68,24 @@ public class PlayerMovement : MonoBehaviour
         //左Ctrlキーをチェック
         bool crouchKeyPressed = false;
 
-        if(keyboard != null)
+        if (keyboard != null) 
         {
-            if (keyboard.wKey.isPressed) input.y += 1;
-            if (keyboard.sKey.isPressed) input.y -= 1;
-            if (keyboard.aKey.isPressed) input.x -= 1;
-            if (keyboard.dKey.isPressed) input.x += 1;
+            if (keyboard.wKey.isPressed) 
+            { 
+                input.y += 1f;
+            }
+            if (keyboard.sKey.isPressed) 
+            { 
+                input.y -= 1f; 
+            }
+            if (keyboard.aKey.isPressed) 
+            { 
+                input.x -= 1f;
+            }
+            if (keyboard.dKey.isPressed) 
+            { 
+                input.x += 1f;
+            }
 
             crouchKeyPressed = keyboard.leftCtrlKey.isPressed;
         }
@@ -146,7 +160,7 @@ public class PlayerMovement : MonoBehaviour
         float newHeight = Mathf.MoveTowards(controller.height, targetHeight, heightChangeSpeed * Time.deltaTime);
 
         //高さが変わらなければ処理を省略
-        if(Mathf.Approximately(controller.height,newHeight))
+        if (Mathf.Approximately(controller.height, newHeight)) 
         {
             return;
         }
@@ -156,10 +170,11 @@ public class PlayerMovement : MonoBehaviour
         controller.height = newHeight;
 
 
-        //中心を下げる
+        //足元の高さを保つよう中心を補正する
         Vector3 newCenter = standingCenter;
+        float heightOffset = (newHeight - standingHeight) * 0.5f;
 
-        newCenter.y += (newHeight - standingHeight) * 0.5f;
+        newCenter.y += heightOffset;
 
         controller.center = newCenter;
 
@@ -171,6 +186,6 @@ public class PlayerMovement : MonoBehaviour
 
 
         //見た目の足元を固定
-        playerVisual.localPosition = standingVisualPosition + Vector3.up * ((newHeight - standingHeight) * 0.5f);
+        playerVisual.localPosition = standingVisualPosition + Vector3.up * heightOffset;
     }
 }

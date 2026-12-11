@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 
+[DefaultExecutionOrder(100)]
 public class EnemyAwarenessHUD : MonoBehaviour
 {
     [Header("References")]
@@ -21,7 +22,7 @@ public class EnemyAwarenessHUD : MonoBehaviour
         if(enemyAwareness==null||enemyAI==null||playerMovement==null||
             awarenessGauge == null || awarenessFill == null || warningText == null)
         {
-            Debug.LogError("EnemyAwarenessHUDの参照が不足しています。");
+            Debug.LogError("EnemyAwarenessHUDの参照が不足しています。", this);
             enabled = false;
             return;
         }
@@ -43,13 +44,14 @@ public class EnemyAwarenessHUD : MonoBehaviour
         //追跡中か警戒度MAXなら発見
         bool isDetected = enemyAI.IsChasing || enemyAwareness.IsAtMaximum;
 
-        //追跡中は警戒度MAX
-        float displayedAwareness = isDetected ? 100f : enemyAwareness.CurrentAwareness;
+        //発見扱いのときは警戒度を最大で表示する
+        float displayedAwareness = isDetected ? 
+            EnemyAwareness.MaxAwareness : enemyAwareness.CurrentAwareness;
 
         //警戒度をゲージに反映
-        awarenessFill.fillAmount = Mathf.Clamp01(displayedAwareness / 100f);
+        awarenessFill.fillAmount = Mathf.Clamp01(displayedAwareness / EnemyAwareness.MaxAwareness);
 
-        //警戒度0ならUIを隠す
+        //表示上の警戒度がしきい値以下ならUIを隠す
         bool showWarning = displayedAwareness > 0.01f;
 
         SetUIVisible(showWarning);

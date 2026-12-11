@@ -9,10 +9,20 @@ public class EnemyStateDisplay : MonoBehaviour
 
     private TextMeshProUGUI stateText;
 
+    private string displayedStateName;
+
 
     private void Awake()
     {
         stateText = GetComponent<TextMeshProUGUI>();
+
+        if (enemyAI == null)
+        {
+            Debug.LogError("EnemyStateDisplayにEnemyAIが設定されていません。", this);
+
+            enabled = false;
+            return;
+        }
     }
 
     private void LateUpdate()
@@ -25,13 +35,12 @@ public class EnemyStateDisplay : MonoBehaviour
         //現在の状態を取得
         string stateName = enemyAI.CurrentStateName;
 
-        //表示用文字列
-        string displayText = "STATE : " + stateName.ToUpperInvariant();
-
         //状態が変わった時だけ文字を更新
-        if(stateText.text != displayText )
+        if(displayedStateName != stateName )
         {
-            stateText.text = displayText;
+            //表示用文字列
+            stateText.text = "STATE : " + stateName.ToUpperInvariant();
+            displayedStateName = stateName;
         }
     }
 }

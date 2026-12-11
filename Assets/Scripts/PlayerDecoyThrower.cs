@@ -1,16 +1,19 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(PlayerMovement))]
+[RequireComponent (typeof(CharacterController))]
 public class PlayerDecoyThrower : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private CharacterController playerController;
     [SerializeField] private NoiseDecoy decoyPrefab;
 
 
     [Header("Inventory")]
     [SerializeField, Min(0)] private int startingDecoys = 1;
+
+
+    [Header("Runtime Debug")]
     [SerializeField] int remainingDecoys;
 
     public int RemainingDecoys => remainingDecoys;
@@ -28,14 +31,20 @@ public class PlayerDecoyThrower : MonoBehaviour
     [SerializeField] private LayerMask blockingLayers;
 
 
+    private PlayerMovement playerMovement;
+    private CharacterController playerController;
+
     private Vector3 lastMoveDirection;
 
 
     private void Awake()
     {
-        if (playerMovement == null || playerController == null || decoyPrefab == null)
+        playerMovement = GetComponent<PlayerMovement>();
+        playerController = GetComponent<CharacterController>();
+
+        if (decoyPrefab == null)
         {
-            Debug.LogError("PlayerDecoyThrowerの参照が不足しています。");
+            Debug.LogError("PlayerDecoyThrowerの参照が不足しています。", this);
 
             enabled = false;
             return;
@@ -48,7 +57,7 @@ public class PlayerDecoyThrower : MonoBehaviour
         if (prefabBody == null || prefabBody.isKinematic || 
             prefabCollider == null || prefabCollider.isTrigger)
         {
-            Debug.LogError("NoiseDecoy Prefabの物理設定が不正です。");
+            Debug.LogError("NoiseDecoy Prefabの物理設定が不正です。", this);
 
             enabled = false;
             return;
@@ -125,7 +134,7 @@ public class PlayerDecoyThrower : MonoBehaviour
         NoiseDecoy decoyInstance = Instantiate(decoyPrefab, spawnPosition, Quaternion.identity);
 
 
-        Collider decoyCollider = decoyInstance.GetComponent<Collider>();
+        SphereCollider decoyCollider = decoyInstance.GetComponent<SphereCollider>();
 
         Physics.IgnoreCollision(decoyCollider, playerController, true);
 

@@ -1,6 +1,8 @@
 using System;
 using UnityEngine;
 
+[RequireComponent(typeof(PlayerMovement))]
+[RequireComponent(typeof(CharacterController))]
 public class PlayerFootsteps : MonoBehaviour
 {
     [Header("Footsteps")]
@@ -21,8 +23,8 @@ public class PlayerFootsteps : MonoBehaviour
     public event Action<Vector3, float> FootstepOccurred;
 
 
-    private CharacterController controller;
     private PlayerMovement playerMovement;
+    private CharacterController controller;
 
 
     //次の足音までの残り時間
@@ -33,12 +35,6 @@ public class PlayerFootsteps : MonoBehaviour
     {
         controller = GetComponent<CharacterController>();
         playerMovement = GetComponent<PlayerMovement>();
-
-        if (controller == null || playerMovement == null)
-        {
-            Debug.LogError("必要なコンポーネントがありません");
-            enabled = false;
-        }
     }
 
     private void LateUpdate()
@@ -82,8 +78,9 @@ public class PlayerFootsteps : MonoBehaviour
     private void GenerateFootstep()
     {
         //足元の位置を取得
-        Vector3 footPosition = controller.bounds.center;
-        footPosition.y = controller.bounds.min.y;
+        Bounds bounds = controller.bounds;
+        Vector3 footPosition = bounds.center;
+        footPosition.y = bounds.min.y;
 
         //半径を決定
         float hearingRadius = playerMovement.IsCrouching ? crouchHearingRadius : walkHearingRadius;

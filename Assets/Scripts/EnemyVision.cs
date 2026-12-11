@@ -9,9 +9,9 @@ public class EnemyVision : MonoBehaviour
 
     [Header("Vision")]
     //発見できる最大距離
-    [SerializeField] private float viewDistance = 6f;
+    [SerializeField, Min(0f)] private float viewDistance = 6f;
     //視野角（左右合わせた角度）
-    [SerializeField] private float viewAngle = 90f;
+    [SerializeField, Range(0f, 360f)] private float viewAngle = 90f;
     //視界を遮る障害物のレイヤーマスク
     [SerializeField] private LayerMask obstacleMask;
     //プレイヤーの頭の最上部から少し下を見る
@@ -26,14 +26,14 @@ public class EnemyVision : MonoBehaviour
     private bool wasDetected = false;
 
 
-    private void Start()
+    private void Awake()
     {
         IsDetecting = false;
 
         //Playerの参照を確認
         if (playerMovement == null)
         {
-            Debug.LogError("EnemyVisionにPlayerが設定されていません。");
+            Debug.LogError("EnemyVisionにPlayerが設定されていません。", this);
             enabled = false;
             return;
         }
@@ -41,8 +41,9 @@ public class EnemyVision : MonoBehaviour
         playerController = playerMovement.GetComponent<CharacterController>();
         if (playerController == null)
         {
-            Debug.LogError("PlayerにCharacterControllerがありません。");
+            Debug.LogError("PlayerにCharacterControllerがありません。", this);
             enabled = false;
+            return;
         }
     }
 
@@ -74,7 +75,7 @@ public class EnemyVision : MonoBehaviour
         //敵の位置
         Vector3 enemyPosition = transform.position;
 
-        //プレイヤーの実際の高さ
+        //プレイヤーの当たり判定のBoundsを取得する
         Bounds playerBounds = playerController.bounds;
 
 

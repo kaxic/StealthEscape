@@ -1,14 +1,14 @@
 using UnityEngine;
 
 [RequireComponent(typeof(EnemyVision))]
+[DefaultExecutionOrder(0)]
 public class EnemyAwareness : MonoBehaviour
 {
     //警戒度の最大値
-    private const float MaxAwareness = 100f;
+    public const float MaxAwareness = 100f;
 
 
     [Header("References")]
-    [SerializeField] private EnemyVision enemyVision;
     [SerializeField] private PlayerMovement playerMovement;
 
 
@@ -19,8 +19,11 @@ public class EnemyAwareness : MonoBehaviour
 
 
     [Header("Runtime Debug")]
-    [SerializeField, Range(0f, 100f)] private float awareness = 0f;
+    [SerializeField, Range(0f, MaxAwareness)] private float awareness = 0f;
 
+
+
+    private EnemyVision enemyVision;
 
     //他のスクリプトから警戒度を読み取れる
     public float CurrentAwareness => awareness;
@@ -33,14 +36,11 @@ public class EnemyAwareness : MonoBehaviour
 
     private void Awake()
     {
-        if (enemyVision == null)
-        {
-            enemyVision = GetComponent<EnemyVision>();
-        }
+        enemyVision = GetComponent<EnemyVision>();
 
-        if (enemyVision == null || playerMovement == null)
+        if (playerMovement == null)
         {
-            Debug.LogError("EnemyAwarenessの参照が不足しています。");
+            Debug.LogError("EnemyAwarenessの参照が不足しています。", this);
             enabled = false;
             return;
         }

@@ -26,9 +26,7 @@ public class EnemyTrigger : MonoBehaviour
         }
 
         //接触したオブジェクトがプレイヤーかどうかを判定
-        PlayerMovement player = other.GetComponent<PlayerMovement>();
-
-        if (player == null || !player.enabled)
+        if(!other.TryGetComponent(out PlayerMovement player) || !player.enabled)
         {
             return;
         }
@@ -48,7 +46,7 @@ public class EnemyTrigger : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("GameOverPanelが設定されていません");
+            Debug.LogWarning("GameOverPanelが設定されていません", this);
         }
     }
 }

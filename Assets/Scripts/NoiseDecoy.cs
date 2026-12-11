@@ -2,7 +2,6 @@ using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(SphereCollider))]
-[RequireComponent(typeof(AudioSource))] 
 public class NoiseDecoy : MonoBehaviour
 {
     [Header("Impact Detection")]
@@ -24,7 +23,7 @@ public class NoiseDecoy : MonoBehaviour
     private float remainingLifetime;
     private AudioSource audioSource;
 
-    public bool HasImpacte => hasImpacted;
+    public bool HasImpacted => hasImpacted;
 
 
     private void Awake()
@@ -98,16 +97,18 @@ public class NoiseDecoy : MonoBehaviour
             $"Position={impactPosition}");
 
 
-        if (audioSource != null)
+        AudioClip clip = audioSource == null ? null : audioSource.clip;
+
+        if (audioSource != null && (clip != null || audioSource.resource != null)) 
         {
             audioSource.Play();
         }
         else
         {
-            Debug.LogWarning("NoiseDecoyのAudioClipが設定されていません。");
+            Debug.LogWarning("NoiseDecoyのAudioSourceまたは音源が未設定です。", this);
         }
 
-        float clipDuration = audioSource.clip != null ? audioSource.clip.length : 0f;
+        float clipDuration = clip != null ? clip.length : 0f;
 
         remainingLifetime = Mathf.Max(despawnDelayAfterImpact, clipDuration + 0.2f);
     }

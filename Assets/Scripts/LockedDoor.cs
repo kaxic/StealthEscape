@@ -37,7 +37,7 @@ public class LockedDoor : MonoBehaviour
     {
         if (playerMovement == null || playerInventory == null)
         {
-            Debug.LogError("LockedDoorのPlayer参照が不足しています。");
+            Debug.LogError("LockedDoorのPlayer参照が不足しています。", this);
             
             enabled = false;
             return;

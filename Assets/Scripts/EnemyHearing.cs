@@ -9,8 +9,8 @@ public class EnemyHearing : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private bool showDebugLog = true;
 
-    //敵が足音を聞いた時他のスクリプトに通知
-    public event Action<Vector3> FootstepHeard;
+    //敵が足音または囮の音を聞いたときに他のスクリプトへ通知する
+    public event Action<Vector3> SoundHeard;
 
 
     private void OnEnable()
@@ -28,7 +28,7 @@ public class EnemyHearing : MonoBehaviour
     {
         if (playerFootsteps == null)
         {
-            Debug.LogWarning("EnemyHearingにPlayerFootstepsが設定されていません。");
+            Debug.LogWarning("EnemyHearingにPlayerFootstepsが設定されていません。", this);
         }
     }
 
@@ -84,6 +84,6 @@ public class EnemyHearing : MonoBehaviour
         }
 
 
-        FootstepHeard?.Invoke(soundPosition);
+        SoundHeard?.Invoke(soundPosition);
     }
 }

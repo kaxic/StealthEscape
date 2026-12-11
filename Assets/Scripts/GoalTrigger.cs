@@ -18,7 +18,7 @@ public class GoalTrigger : MonoBehaviour
 
         if (lockedDoor == null)
         {
-            Debug.LogError("GoalTriggerにLockedDoorが設定されていません。");
+            Debug.LogError("GoalTriggerにLockedDoorが設定されていません。", this);
         }
     }
 
@@ -32,17 +32,13 @@ public class GoalTrigger : MonoBehaviour
 
 
         //接触したオブジェクトがプレイヤーかどうかを判定
-        PlayerMovement player = other.GetComponent<PlayerMovement>();
-
-        if(player == null || !player.enabled)
+        if(!other.TryGetComponent(out PlayerMovement player) || !player.enabled)
         {
             return;
         }
 
 
-        PlayerInventory inventory = other.GetComponent<PlayerInventory>();
-
-        if(inventory == null || !inventory.HasKey)
+        if (!other.TryGetComponent(out PlayerInventory inventory) || !inventory.HasKey) 
         {
             Debug.Log("GOAL LOCKED: KEY REQUIRED");
             return;
@@ -71,7 +67,7 @@ public class GoalTrigger : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("ClearPanelが設定されていません");
+            Debug.LogWarning("ClearPanelが設定されていません", this);
         }
     }
 }
