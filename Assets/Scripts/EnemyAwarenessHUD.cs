@@ -6,8 +6,7 @@ using TMPro;
 public class EnemyAwarenessHUD : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private EnemyAwareness enemyAwareness;
-    [SerializeField] private EnemyAI enemyAI;
+    [SerializeField] private EnemyAI[] enemies;
     [SerializeField] private PlayerMovement playerMovement;
 
 
@@ -17,14 +16,34 @@ public class EnemyAwarenessHUD : MonoBehaviour
     [SerializeField] private TextMeshProUGUI warningText;
 
 
+    private EnemyAwareness[] enemyAwarenessesList;
+
+
     private void Awake()
     {
-        if(enemyAwareness==null||enemyAI==null||playerMovement==null||
+        if (enemies == null || enemies.Length == 0 || playerMovement == null ||
             awarenessGauge == null || awarenessFill == null || warningText == null)
         {
             Debug.LogError("EnemyAwarenessHUDの参照が不足しています。", this);
+
             enabled = false;
             return;
+        }
+
+
+        enemyAwarenessesList = new EnemyAwareness[enemies.Length];
+
+        for(int i = 0; i < enemies.Length; i++)
+        {
+            if (enemies[i] == null)
+            {
+                Debug.LogError("Enemyが設定されていません。", this);
+
+                enabled = false;
+                return;
+            }
+
+            enemyAwarenessesList[i] = enemies[i].GetComponent<EnemyAwareness>();
         }
 
         //初期化
@@ -41,13 +60,23 @@ public class EnemyAwarenessHUD : MonoBehaviour
         }
 
 
-        //追跡中か警戒度MAXなら発見
-        bool isDetected = enemyAI.IsChasing || enemyAwareness.IsAtMaximum;
+        float displayedAwareness = 0f;
+        bool isDetected = false;
 
-        //発見扱いのときは警戒度を最大で表示する
-        float displayedAwareness = isDetected ? 
-            EnemyAwareness.MaxAwareness : enemyAwareness.CurrentAwareness;
+        for (int i = 0;i < enemies.Length; i++)
+        {
+            //追跡中か警戒度MAXなら発見
+            if (enemies[i].IsChasing || enemyAwarenessesList[i].IsAtMaximum)
+            {
+                isDetected = true;
+                displayedAwareness = EnemyAwareness.MaxAwareness;
+                break;
+            }
 
+            displayedAwareness = Mathf.Max(displayedAwareness, enemyAwarenessesList[i].CurrentAwareness);
+        }
+
+        
         //警戒度をゲージに反映
         awarenessFill.fillAmount = Mathf.Clamp01(displayedAwareness / EnemyAwareness.MaxAwareness);
 

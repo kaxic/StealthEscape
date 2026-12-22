@@ -5,42 +5,67 @@ using TMPro;
 public class EnemyStateDisplay : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private EnemyAI enemyAI;
+    [SerializeField] private EnemyAI[] enemies;
 
     private TextMeshProUGUI stateText;
 
-    private string displayedStateName;
+    private string[] displayedStates;
+    private string[] stateLines;
 
 
     private void Awake()
     {
         stateText = GetComponent<TextMeshProUGUI>();
 
-        if (enemyAI == null)
+        if (enemies == null || enemies.Length == 0) 
         {
-            Debug.LogError("EnemyStateDisplayにEnemyAIが設定されていません。", this);
+            Debug.LogError("Enemyが設定されていません。", this);
 
             enabled = false;
             return;
         }
+
+        for(int i = 0; i < enemies.Length; i++)
+        {
+            if (enemies[i] == null)
+            {
+                Debug.LogError("Enemyの参照が不足しています。", this);
+
+                enabled = false;
+                return;
+            }
+        }
+
+
+        displayedStates = new string[enemies.Length];
+        stateLines = new string[enemies.Length];
     }
 
     private void LateUpdate()
     {
-        if(enemyAI == null)
+        bool hasChanged = false;
+
+        for(int i = 0; i < enemies.Length; i++)
         {
-            return;
+            string stateName = enemies[i].CurrentStateName;
+
+            if (displayedStates[i] == stateName)
+            {
+                continue;
+            }
+
+
+            displayedStates[i] = stateName;
+
+            stateLines[i] = enemies[i].gameObject.name + " : " + stateName.ToUpperInvariant();
+
+            hasChanged = true;
         }
 
-        //現在の状態を取得
-        string stateName = enemyAI.CurrentStateName;
-
         //状態が変わった時だけ文字を更新
-        if(displayedStateName != stateName )
+        if (hasChanged)
         {
-            //表示用文字列
-            stateText.text = "STATE : " + stateName.ToUpperInvariant();
-            displayedStateName = stateName;
+            stateText.text = string.Join("\n", stateLines);
         }
     }
 }
