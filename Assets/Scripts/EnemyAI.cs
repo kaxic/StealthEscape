@@ -12,7 +12,7 @@ public class EnemyAI : MonoBehaviour
         Patrol,      //通常巡回
         Chase,      //追跡
         Search,      //捜索
-        Investigate, //足音や囮の音の調査
+        Investigate, //音や監視カメラからの情報を調査
     }
 
 
@@ -78,8 +78,8 @@ public class EnemyAI : MonoBehaviour
     private float searchLookElapsed = 0f;
 
 
-    //最後に聞いた音の位置
-    private Vector3 lastHeardPosition;
+    //現在の調査先
+    private Vector3 investigatePosition;
 
     //調査地点に到着したか
     private bool investigateArrived = false;
@@ -132,7 +132,7 @@ public class EnemyAI : MonoBehaviour
     {
         if (playerMovement == null || waypoints == null || waypoints.Length == 0) 
         {
-            Debug.LogError("EnemyAIの参照が不足しています", this);
+            Debug.LogError("EnemyAIの参照が不足しています。", this);
             enabled = false;
             return;
         }
@@ -141,7 +141,7 @@ public class EnemyAI : MonoBehaviour
         playerController = playerMovement.GetComponent<CharacterController>();
         if (playerController == null)
         {
-            Debug.LogError("PlayerにCharacterControllerがありません", this);
+            Debug.LogError("PlayerにCharacterControllerがありません。", this);
             enabled = false;
             return;
         }
@@ -151,7 +151,7 @@ public class EnemyAI : MonoBehaviour
 
         if (!agent.isOnNavMesh)
         {
-            Debug.LogError("EnemyがNavMesh上に配置されてません", this);
+            Debug.LogError("EnemyがNavMesh上に配置されていません。", this);
             enabled = false;
             return;
         }
@@ -228,7 +228,7 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-        //音の調査中の処理
+        //調査中の処理
         if (currentState == EnemyState.Investigate)
         {
             UpdateInvestigate();
@@ -258,7 +258,7 @@ public class EnemyAI : MonoBehaviour
         agent.updateRotation = true;
         agent.isStopped = false;
 
-        Debug.Log("PATROL RESUME");
+        Debug.Log("巡回に戻りました。");
 
         MoveToWayPoint();
     }
@@ -299,7 +299,7 @@ public class EnemyAI : MonoBehaviour
 
         chaseTimer = 0f;
 
-        Debug.Log("CHASE START");
+        Debug.Log("プレイヤーの追跡を開始しました。");
     }
 
     private void UpdateChase()
@@ -336,12 +336,12 @@ public class EnemyAI : MonoBehaviour
 
         if (!success)
         {
-            Debug.LogWarning("捜索地点に到達できません", this);
+            Debug.LogWarning("捜索地点に到達できません。", this);
             EnterPatrol();
             return;
         }
 
-        Debug.Log("SEARCH START");
+        Debug.Log("捜索を開始しました。");
     }
 
     private void UpdateSearch()
@@ -382,7 +382,7 @@ public class EnemyAI : MonoBehaviour
             //見回しの経過時間をリセット
             searchLookElapsed = 0f;
 
-            Debug.Log("SEARCH WAIT");
+            Debug.Log("捜索地点に到着しました。");
         }
 
         //見回しの経過時間を加算
@@ -403,13 +403,13 @@ public class EnemyAI : MonoBehaviour
     }
 
 
-    private void EnterInvestigate(Vector3 soundPosition)
+    private void EnterInvestigate(Vector3 targetPosition)
     {
-        //音の調査状態にする
+        //調査状態にする
         currentState = EnemyState.Investigate;
 
-        //音の位置を記録
-        lastHeardPosition = soundPosition;
+        //調査先を記録
+        investigatePosition = targetPosition;
 
         //通常巡回と同じ速度
         agent.speed = patrolSpeed;
@@ -421,14 +421,14 @@ public class EnemyAI : MonoBehaviour
         investigateTimer = investigateWaitTime;
 
         //安全な経路を設定
-        bool success = SafeNavMeshMove.TryMove(agent, lastHeardPosition);
+        bool success = SafeNavMeshMove.TryMove(agent, investigatePosition);
 
-        //最初の調査開始から一定時間は調査先を変更しない
+        //調査開始直後は音による調査先の変更を抑える
         nextInvestigateRetargetTime = Time.time + investigateRetargetCooldown;
 
         if (!success)
         {
-            Debug.LogWarning("足音の位置へ到達できません。", this);
+            Debug.LogWarning("調査地点に到達できません。", this);
 
             // 移動できない場合は巡回へ戻す
             EnterPatrol();
@@ -436,7 +436,7 @@ public class EnemyAI : MonoBehaviour
         }
 
 
-        Debug.Log("INVESTIGATE START");
+        Debug.Log("調査を開始しました。");
     }
 
     private void UpdateInvestigate()
@@ -476,7 +476,7 @@ public class EnemyAI : MonoBehaviour
             //見回しの経過時間をリセット
             investigateLookElapsed = 0f;
 
-            Debug.Log("INVESTIGATE WAIT");
+            Debug.Log("調査地点に到着しました。");
         }
 
         //その場で左右を見渡す
@@ -492,7 +492,7 @@ public class EnemyAI : MonoBehaviour
         //終了後に巡回に戻る
         if (investigateTimer <= 0f)
         {
-            Debug.Log("INVESTIGATE END");
+            Debug.Log("調査を終了しました。");
             EnterPatrol();
         }
     }
@@ -504,7 +504,7 @@ public class EnemyAI : MonoBehaviour
 
         if (target == null)
         {
-            Debug.LogWarning("Waypointが未設定です", this);
+            Debug.LogWarning("巡回地点が設定されていません。", this);
             StopMovement();
             enabled = false;
             return;
@@ -528,6 +528,27 @@ public class EnemyAI : MonoBehaviour
     {
         agent.isStopped = true;
         agent.velocity = Vector3.zero;
+    }
+
+    public void ReportCameraDetection(Vector3 playerPosition)
+    {
+        if (!isActiveAndEnabled || playerMovement == null || !playerMovement.enabled) 
+        {
+            return;
+        }
+
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
+        {
+            return;
+        }
+
+        if (IsChasing)
+        {
+            return;
+        }
+
+
+        EnterInvestigate(playerPosition);
     }
 
     private void OnSoundHeard(Vector3 soundPosition)
@@ -575,7 +596,7 @@ public class EnemyAI : MonoBehaviour
 
 
         //前回の調査先からの距離を調べる
-        Vector3 difference = soundPosition - lastHeardPosition;
+        Vector3 difference = soundPosition - investigatePosition;
         difference.y = 0f;
 
         float minDistanceSqr = investigateRetargetMinDistance * investigateRetargetMinDistance;
@@ -600,7 +621,7 @@ public class EnemyAI : MonoBehaviour
 
         if (!success)
         {
-            Debug.LogWarning("新しい足音の位置に到達できません。", this);
+            Debug.LogWarning("新しい音の調査地点に到達できません。", this);
 
             // 安全のため、古い経路を使わず巡回へ戻る
             EnterPatrol();
@@ -609,13 +630,13 @@ public class EnemyAI : MonoBehaviour
 
 
         //調査先を更新
-        lastHeardPosition = soundPosition;
+        investigatePosition = soundPosition;
 
         investigateArrived = false;
         investigateTimer = investigateWaitTime;
         investigateLookElapsed = 0f;
 
-        Debug.Log("INVESTIGATE TARGET UPDATED: " + soundPosition);
+        Debug.Log($"調査先を{soundPosition}に変更しました。");
     }
 
     private void UpdateLookRotation(Quaternion startRotation,float elapsed)

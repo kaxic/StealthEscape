@@ -8,6 +8,7 @@ public class EnemyAwarenessHUD : MonoBehaviour
     [Header("References")]
     [SerializeField] private EnemyAI[] enemies;
     [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField] private SecurityCameraAwareness cameraAwareness;
 
 
     [Header("UI")]
@@ -16,13 +17,14 @@ public class EnemyAwarenessHUD : MonoBehaviour
     [SerializeField] private TextMeshProUGUI warningText;
 
 
-    private EnemyAwareness[] enemyAwarenessesList;
+    private EnemyAwareness[] enemyAwarenessComponents;
 
 
     private void Awake()
     {
-        if (enemies == null || enemies.Length == 0 || playerMovement == null ||
-            awarenessGauge == null || awarenessFill == null || warningText == null)
+        if (enemies == null || enemies.Length == 0 || playerMovement == null || 
+            cameraAwareness == null || awarenessGauge == null || awarenessFill == null || 
+            warningText == null)
         {
             Debug.LogError("EnemyAwarenessHUDの参照が不足しています。", this);
 
@@ -31,9 +33,9 @@ public class EnemyAwarenessHUD : MonoBehaviour
         }
 
 
-        enemyAwarenessesList = new EnemyAwareness[enemies.Length];
+        enemyAwarenessComponents = new EnemyAwareness[enemies.Length];
 
-        for(int i = 0; i < enemies.Length; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
             if (enemies[i] == null)
             {
@@ -43,7 +45,7 @@ public class EnemyAwarenessHUD : MonoBehaviour
                 return;
             }
 
-            enemyAwarenessesList[i] = enemies[i].GetComponent<EnemyAwareness>();
+            enemyAwarenessComponents[i] = enemies[i].GetComponent<EnemyAwareness>();
         }
 
         //初期化
@@ -63,17 +65,23 @@ public class EnemyAwarenessHUD : MonoBehaviour
         float displayedAwareness = 0f;
         bool isDetected = false;
 
-        for (int i = 0;i < enemies.Length; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
             //追跡中か警戒度MAXなら発見
-            if (enemies[i].IsChasing || enemyAwarenessesList[i].IsAtMaximum)
+            if (enemies[i].IsChasing || enemyAwarenessComponents[i].IsAtMaximum)
             {
                 isDetected = true;
                 displayedAwareness = EnemyAwareness.MaxAwareness;
                 break;
             }
 
-            displayedAwareness = Mathf.Max(displayedAwareness, enemyAwarenessesList[i].CurrentAwareness);
+            displayedAwareness = Mathf.Max(displayedAwareness, enemyAwarenessComponents[i].CurrentAwareness);
+        }
+
+        if (cameraAwareness.isActiveAndEnabled)
+        {
+            displayedAwareness = Mathf.Max(displayedAwareness, cameraAwareness.CurrentAwareness);
+            isDetected = isDetected || cameraAwareness.IsAtMaximum;
         }
 
         
@@ -110,7 +118,7 @@ public class EnemyAwarenessHUD : MonoBehaviour
     //ゲージと警戒文字をまとめて切り替える
     private void SetUIVisible(bool visible)
     {
-        if(awarenessGauge.activeSelf!=visible)
+        if (awarenessGauge.activeSelf != visible)
         {
             awarenessGauge.SetActive(visible);
         }
