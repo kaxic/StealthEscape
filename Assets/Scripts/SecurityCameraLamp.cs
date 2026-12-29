@@ -1,6 +1,7 @@
 using UnityEngine;
 
 [RequireComponent(typeof(SecurityCameraAwareness))]
+[RequireComponent(typeof(SecurityCameraShutdown))]
 [DefaultExecutionOrder(100)]
 public class SecurityCameraLamp : MonoBehaviour
 {
@@ -13,17 +14,21 @@ public class SecurityCameraLamp : MonoBehaviour
     [SerializeField] private Material normalMaterial;
     [SerializeField] private Material suspiciousMaterial;
     [SerializeField] private Material detectedMaterial;
+    [SerializeField] private Material offlineMaterial;
 
 
     private SecurityCameraAwareness cameraAwareness;
+    private SecurityCameraShutdown cameraShutdown;
 
 
     private void Awake()
     {
         cameraAwareness = GetComponent<SecurityCameraAwareness>();
+        cameraShutdown = GetComponent<SecurityCameraShutdown>();
 
-        if (lensRenderer == null || playerMovement == null || 
-            normalMaterial == null || suspiciousMaterial == null || detectedMaterial == null)
+        if (lensRenderer == null || playerMovement == null ||
+            normalMaterial == null || suspiciousMaterial == null || detectedMaterial == null || 
+            offlineMaterial == null) 
         {
             Debug.LogError("監視カメラのランプの参照が不足しています。", this);
 
@@ -53,6 +58,10 @@ public class SecurityCameraLamp : MonoBehaviour
 
     private Material GetStatusMaterial()
     {
+        if (cameraShutdown.IsShutdown) 
+        {
+            return offlineMaterial;
+        }
         if (!cameraAwareness.isActiveAndEnabled)
         {
             return normalMaterial;

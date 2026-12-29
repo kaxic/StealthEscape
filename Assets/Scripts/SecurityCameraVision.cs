@@ -58,6 +58,11 @@ public class SecurityCameraVision : MonoBehaviour
         }
     }
 
+    private void OnDisable()
+    {
+        IsDetecting = false;
+    }
+
 
     private bool IsPlayerInSight()
     {
