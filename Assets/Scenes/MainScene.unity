@@ -7447,7 +7447,13 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c02ea8e0a48031d4b94fdc09bd71628d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameRestart
+  m_EditorClassIdentifier: Assembly-CSharp::GameSceneController
+  goalTrigger: {fileID: 1634804317}
+  stageLabel: {fileID: 724343239}
+  resultKicker: {fileID: 485200918}
+  resultTitle: {fileID: 973847127}
+  resultDescription: {fileID: 946687262}
+  resultRestart: {fileID: 1861814273}
 --- !u!4 &1747129108
 Transform:
   m_ObjectHideFlags: 0

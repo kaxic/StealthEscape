@@ -1,38 +1,57 @@
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider))]
+[RequireComponent(typeof(Rigidbody))]
 public class GoalTrigger : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private GameObject clearPanel;
     [SerializeField] private LockedDoor lockedDoor;
 
+
     private bool isCleared = false;
 
-    private void Start()
+
+    public bool IsCleared => isCleared;
+
+
+    private void Awake()
     {
-        //ゲーム開始時はクリアパネルを非表示
-        if (clearPanel != null)
+        if (clearPanel == null || lockedDoor == null)
         {
-            clearPanel.SetActive(false);
+            Debug.LogError("GoalTriggerの参照が不足しています。", this);
+
+            enabled = false;
+            return;
         }
 
-        if (lockedDoor == null)
+
+        BoxCollider goalCollider = GetComponent<BoxCollider>();
+        Rigidbody goalBody = GetComponent<Rigidbody>();
+
+        if (!goalCollider.enabled || !goalCollider.isTrigger || !goalBody.isKinematic)
         {
-            Debug.LogError("GoalTriggerにLockedDoorが設定されていません。", this);
+            Debug.LogError("Goalには有効なトリガーとキネマティックなRigidbodyが必要です。", this);
+
+            enabled = false;
+            return;
         }
+
+
+        clearPanel.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         //すでにクリア済みの場合は処理を行わない
-        if (isCleared)
+        if (!isActiveAndEnabled || isCleared) 
         {
             return;
         }
 
 
         //接触したオブジェクトがプレイヤーかどうかを判定
-        if(!other.TryGetComponent(out PlayerMovement player) || !player.enabled)
+        if (!other.TryGetComponent(out PlayerMovement player) || !player.enabled) 
         {
             return;
         }
@@ -40,14 +59,14 @@ public class GoalTrigger : MonoBehaviour
 
         if (!other.TryGetComponent(out PlayerInventory inventory) || !inventory.HasKey) 
         {
-            Debug.Log("GOAL LOCKED: KEY REQUIRED");
+            Debug.Log("ゴールするには鍵が必要です。");
             return;
         }
 
 
-        if (lockedDoor == null || !lockedDoor.IsOpen)
+        if (!lockedDoor.IsOpen) 
         {
-            Debug.Log("GOAL LOCKED: OPEN THE DOOR");
+            Debug.Log("ゴールするには扉を開ける必要があります。");
             return;
         }
 
@@ -55,19 +74,13 @@ public class GoalTrigger : MonoBehaviour
         //クリア処理
         isCleared = true;
 
-        Debug.Log("GAME CLEAR!");
 
         //プレイヤーの移動を停止
         player.enabled = false;
-
         //クリアパネルを表示
-        if (clearPanel != null)
-        {
-            clearPanel.SetActive(true);
-        }
-        else
-        {
-            Debug.LogWarning("ClearPanelが設定されていません", this);
-        }
+        clearPanel.SetActive(true);
+
+
+        Debug.Log("ステージをクリアしました。");
     }
 }
