@@ -29,6 +29,12 @@ public class PlayerJammerUser : MonoBehaviour
 
     private void Update()
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         if (!playerMovement.enabled)
         {
             return;

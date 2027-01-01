@@ -3,10 +3,17 @@ using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using TMPro;
 
+[RequireComponent(typeof(PauseMenu))]
+[DefaultExecutionOrder(-100)]
 public class GameSceneController : MonoBehaviour
 {
+    private const int TitleSceneBuildIndex = 0;
+    private const int FirstStageBuildIndex = 1;
+
+
     [Header("References")]
     [SerializeField] private GoalTrigger goalTrigger;
+    [SerializeField] private PlayerMovement playerMovement;
 
 
     [Header("UI")]
@@ -20,6 +27,9 @@ public class GameSceneController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI resultRestart;
 
 
+    private PauseMenu pauseMenu;
+
+
     private int sceneIndex;
     private bool hasNextStage;
     private bool isLoading = false;
@@ -27,8 +37,11 @@ public class GameSceneController : MonoBehaviour
 
     private void Awake()
     {
-        if (goalTrigger == null || stageLabel == null || resultKicker == null || 
-            resultTitle == null || resultDescription == null || resultRestart == null)
+        pauseMenu = GetComponent<PauseMenu>();
+
+        if (goalTrigger == null || playerMovement == null || stageLabel == null || 
+            resultKicker == null || resultTitle == null || resultDescription == null || 
+            resultRestart == null) 
         {
             Debug.LogError("GameSceneControllerの参照が不足しています。", this);
 
@@ -39,9 +52,10 @@ public class GameSceneController : MonoBehaviour
 
         sceneIndex = gameObject.scene.buildIndex;
 
-        int stageCount = SceneManager.sceneCountInBuildSettings;
+        int sceneCount = SceneManager.sceneCountInBuildSettings;
+        int stageCount = sceneCount - FirstStageBuildIndex;
 
-        if (sceneIndex < 0 || sceneIndex >= stageCount)
+        if (sceneIndex < FirstStageBuildIndex || sceneIndex >= sceneCount)
         {
             Debug.LogError("現在のシーンがビルド対象に登録されていません。", this);
 
@@ -50,9 +64,9 @@ public class GameSceneController : MonoBehaviour
         }
 
 
-        hasNextStage = sceneIndex + 1 < stageCount;
+        hasNextStage = sceneIndex + 1 < sceneCount;
 
-        int stageNumber = sceneIndex + 1;
+        int stageNumber = sceneIndex - FirstStageBuildIndex + 1;
 
 
         stageLabel.text = $"STAGE {stageNumber}/{stageCount} | EQUIPMENT";
@@ -63,14 +77,14 @@ public class GameSceneController : MonoBehaviour
             resultKicker.text = $"STAGE {stageNumber}/{stageCount}";
             resultTitle.text = "STAGE CLEAR!";
             resultDescription.text = "PROCEED TO THE NEXT AREA";
-            resultRestart.text = "N : NEXT STAGE       R : RESTART";
+            resultRestart.text = "N: NEXT STAGE   R: RESTART   ESC: TITLE";
         }
         else
         {
             resultKicker.text = "EXTRACTION SUCCESSFUL";
             resultTitle.text = "GAME CLEAR!";
             resultDescription.text = "YOU ESCAPED THE FACILITY";
-            resultRestart.text = "PRESS R TO RESTART";
+            resultRestart.text = "R: RESTART   ESC: TITLE";
         }
     }
 
@@ -89,10 +103,34 @@ public class GameSceneController : MonoBehaviour
             return;
         }
 
+
+        if (keyboard.escapeKey.wasPressedThisFrame)
+        {
+            if (!playerMovement.enabled)
+            {
+                ReturnToTitle();
+            }
+            else if (PauseMenu.IsPaused)
+            {
+                pauseMenu.ResumeGame();
+            }
+            else
+            {
+                pauseMenu.PauseGame();
+            }
+
+            return;
+        }
+
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         //Rキーが押されたら現在のステージを再読み込み
         if (keyboard.rKey.wasPressedThisFrame)
         {
-            LoadStage(sceneIndex);
+            RestartStage();
             return;
         }
 
@@ -103,8 +141,24 @@ public class GameSceneController : MonoBehaviour
         }
     }
 
+
+    public void RestartStage()
+    {
+        LoadStage(sceneIndex);
+    }
+
+    public void ReturnToTitle()
+    {
+        LoadStage(TitleSceneBuildIndex);
+    }
+
     private void LoadStage(int targetSceneIndex)
     {
+        if (isLoading || !isActiveAndEnabled)
+        {
+            return;
+        }
+
         isLoading = true;
 
         //指定したステージでシーンを置き換える

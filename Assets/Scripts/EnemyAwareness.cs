@@ -53,6 +53,12 @@ public class EnemyAwareness : MonoBehaviour
 
     private void LateUpdate()
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         if (!playerMovement.enabled)
         {
             return;

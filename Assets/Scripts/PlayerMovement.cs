@@ -61,6 +61,12 @@ public class PlayerMovement : MonoBehaviour
 
     private void Update()
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         //1.キーボードの入力を取得
         Vector2 input = Vector2.zero;
         Keyboard keyboard = Keyboard.current;

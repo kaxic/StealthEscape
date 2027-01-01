@@ -17,6 +17,7 @@ v0.31では、2体の監視ロボットがそれぞれの経路を巡回しま�
 | H | 監視妨害装置を使って監視カメラを停止する |
 | N | ステージ1をクリアしたあと、ステージ2へ進む |
 | R | 現在のステージを最初からやり直す |
+| Esc | プレイ中は一時停止・再開。クリア・ゲームオーバー後はタイトルへ戻る |
 | F3 | 2体の敵AIの状態を表示・非表示にする |
 
 しゃがみ移動には、しゃがんだ姿勢を維持する簡易表現を使っています。
@@ -41,11 +42,17 @@ v0.31では、2体の監視ロボットがそれぞれの経路を巡回しま�
 - `MainScene`（ステージ1）のクリア画面が表示されたら、Nキーで`Stage02`（ステージ2）へ進めます。ステージ2をクリアすると `GAME CLEAR!` が表示されます。
 - Rキーは現在のステージを再読み込みします。ステージの開始時には、装備・アイテム配置・警戒度が初期化されます。
 
+## タイトル画面とポーズ（v0.35）
+
+- 起動時はタイトル画面が開きます。START GAMEでステージ1を開始し、QUIT GAMEで終了します。
+- プレイ中にEscを押すと、ゲーム内の時間と音声が止まります。RESUMEまたはEscで再開します。
+- ポーズ画面のRESTART GAMEで現在のステージをやり直し、RETURN TO TITLEでタイトルへ戻れます。
+
 ## Unityで開く
 
 Unity Hubからこのリポジトリのルートを追加し、Unity 6.3 LTS（6000.3.28f1）で開きます。`Assets/Scenes/MainScene.unity` がメインシーンです。Built-In Render Pipeline、Input System、AI Navigation、TextMeshProを使用しています。
 
-Windows版を作成する場合は、Build ProfilesでWindowsとx86_64を選択し、`MainScene`（Index 0）、`Stage02`（Index 1）の順で有効にしてビルドします。
+Windows版を作成する場合は、Build ProfilesでWindowsとx86_64を選択し、`TitleScene`（Index 0）、`MainScene`（Index 1）、`Stage02`（Index 2）の順で有効にしてビルドします。
 
 ## 使用素材
 

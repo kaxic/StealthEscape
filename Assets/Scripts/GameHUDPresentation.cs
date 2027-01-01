@@ -49,6 +49,12 @@ public class GameHUDPresentation : MonoBehaviour
 
     private void LateUpdate()
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         bool isPlaying = playerMovement.enabled;
         Keyboard keyboard = Keyboard.current;
 

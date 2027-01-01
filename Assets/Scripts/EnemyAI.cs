@@ -167,6 +167,12 @@ public class EnemyAI : MonoBehaviour
 
     private void Update()
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         if (!agent.isOnNavMesh)
         {
             return;
@@ -532,6 +538,12 @@ public class EnemyAI : MonoBehaviour
 
     public void ReportCameraDetection(Vector3 playerPosition)
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         if (!isActiveAndEnabled || playerMovement == null || !playerMovement.enabled) 
         {
             return;
@@ -553,6 +565,12 @@ public class EnemyAI : MonoBehaviour
 
     private void OnSoundHeard(Vector3 soundPosition)
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         if (playerMovement == null || !playerMovement.enabled)
         {
             return;
