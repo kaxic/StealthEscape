@@ -10,15 +10,12 @@ public class GameSceneController : MonoBehaviour
     private const int TitleSceneBuildIndex = 0;
     private const int FirstStageBuildIndex = 1;
 
-
     [Header("References")]
     [SerializeField] private GoalTrigger goalTrigger;
     [SerializeField] private PlayerMovement playerMovement;
 
-
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI stageLabel;
-
 
     [Header("Result UI")]
     [SerializeField] private TextMeshProUGUI resultKicker;
@@ -26,29 +23,25 @@ public class GameSceneController : MonoBehaviour
     [SerializeField] private TextMeshProUGUI resultDescription;
     [SerializeField] private TextMeshProUGUI resultRestart;
 
-
     private PauseMenu pauseMenu;
-
 
     private int sceneIndex;
     private bool hasNextStage;
     private bool isLoading = false;
 
-
     private void Awake()
     {
         pauseMenu = GetComponent<PauseMenu>();
 
-        if (goalTrigger == null || playerMovement == null || stageLabel == null || 
-            resultKicker == null || resultTitle == null || resultDescription == null || 
-            resultRestart == null) 
+        if (goalTrigger == null || playerMovement == null || stageLabel == null ||
+            resultKicker == null || resultTitle == null || resultDescription == null ||
+            resultRestart == null)
         {
             Debug.LogError("GameSceneControllerの参照が不足しています。", this);
 
             enabled = false;
             return;
         }
-
 
         sceneIndex = gameObject.scene.buildIndex;
 
@@ -63,14 +56,11 @@ public class GameSceneController : MonoBehaviour
             return;
         }
 
-
         hasNextStage = sceneIndex + 1 < sceneCount;
 
         int stageNumber = sceneIndex - FirstStageBuildIndex + 1;
 
-
         stageLabel.text = $"STAGE {stageNumber}/{stageCount} | EQUIPMENT";
-
 
         if (hasNextStage)
         {
@@ -95,14 +85,12 @@ public class GameSceneController : MonoBehaviour
             return;
         }
 
-
         Keyboard keyboard = Keyboard.current;
         //キーボードが存在しない場合は処理を行わない
-        if (keyboard == null) 
+        if (keyboard == null)
         {
             return;
         }
-
 
         if (keyboard.escapeKey.wasPressedThisFrame)
         {
@@ -134,13 +122,11 @@ public class GameSceneController : MonoBehaviour
             return;
         }
 
-
         if (keyboard.nKey.wasPressedThisFrame && goalTrigger.IsCleared && hasNextStage)
         {
             LoadStage(sceneIndex + 1);
         }
     }
-
 
     public void RestartStage()
     {

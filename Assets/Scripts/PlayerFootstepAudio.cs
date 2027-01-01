@@ -9,15 +9,12 @@ public class PlayerFootstepAudio : MonoBehaviour
     [SerializeField] private AudioClip walkClip;
     [SerializeField] private AudioClip crouchClip;
 
-
     [Header("Volume")]
     [SerializeField, Range(0f, 1f)] private float crouchVolumeScale = 0.5f;
-
 
     private PlayerFootsteps playerFootsteps;
     private PlayerMovement playerMovement;
     private AudioSource audioSource;
-
 
     private void Awake()
     {
@@ -44,14 +41,12 @@ public class PlayerFootstepAudio : MonoBehaviour
         playerFootsteps.FootstepOccurred -= PlayFootstep;
     }
 
-
     private void PlayFootstep(Vector3 footPosition, float hearingRadius)
     {
         bool isCrouching = playerMovement.IsCrouching;
         AudioClip clip = isCrouching ? crouchClip : walkClip;
 
         float volumeScale = isCrouching ? crouchVolumeScale : 1f;
-
 
         audioSource.PlayOneShot(clip, volumeScale);
     }

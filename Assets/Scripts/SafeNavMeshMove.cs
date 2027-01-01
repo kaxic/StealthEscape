@@ -7,7 +7,7 @@ public static class SafeNavMeshMove
     public static bool TryMove(NavMeshAgent agent, Vector3 targetPosition)
     {
         //Agentの状態を確認
-        if (agent == null || !agent.isOnNavMesh) 
+        if (agent == null || !agent.isOnNavMesh)
         {
             return false;
         }
@@ -26,9 +26,8 @@ public static class SafeNavMeshMove
 
         bool hasPath = agent.CalculatePath(hit.position, path);
 
-
         //完全な経路だけを採用
-        if (!hasPath || path.status != NavMeshPathStatus.PathComplete) 
+        if (!hasPath || path.status != NavMeshPathStatus.PathComplete)
         {
             StopAgent(agent);
             return false;
@@ -43,7 +42,6 @@ public static class SafeNavMeshMove
 
         return true;
     }
-
 
     private static void StopAgent(NavMeshAgent agent)
     {

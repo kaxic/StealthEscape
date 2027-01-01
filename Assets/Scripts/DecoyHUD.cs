@@ -7,18 +7,15 @@ public class DecoyHUD : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerDecoyThrower playerDecoyThrower;
 
-
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI decoyCountText;
     [SerializeField] private TextMeshProUGUI decoyThrowHintText;
 
-
     private int? displayedRemaining;
-
 
     private void Awake()
     {
-        if (playerMovement == null || playerDecoyThrower == null || 
+        if (playerMovement == null || playerDecoyThrower == null ||
             decoyCountText == null || decoyThrowHintText == null)
         {
             Debug.LogError("DecoyHUDの参照が不足しています。", this);
@@ -40,7 +37,6 @@ public class DecoyHUD : MonoBehaviour
             return;
         }
 
-
         int remaining = playerDecoyThrower.RemainingDecoys;
 
         if (displayedRemaining != remaining)
@@ -51,11 +47,9 @@ public class DecoyHUD : MonoBehaviour
 
         SetTextVisible(decoyCountText, true);
 
-
         bool canThrow = remaining > 0;
         SetTextVisible(decoyThrowHintText, canThrow);
     }
-
 
     private void SetTextVisible(TextMeshProUGUI targetText, bool visible)
     {

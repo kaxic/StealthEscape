@@ -6,25 +6,22 @@ public class SecurityCameraVision : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerMovement playerMovement;
 
-
     [Header("Vision")]
     [SerializeField, Min(0f)] private float viewDistance = 8f;
     [SerializeField, Range(0f, 180f)] private float viewAngle = 60f;
     [SerializeField] private LayerMask obstacleMask;
     [SerializeField, Range(0f, 0.4f)] private float targetTopInset = 0.15f;
 
-
     public bool IsDetecting { get; private set; }
 
     private CharacterController playerController;
-
 
     private void Awake()
     {
         if (playerMovement == null)
         {
             Debug.LogError("Playerが設定されていません。", this);
-            
+
             enabled = false;
             return;
         }
@@ -54,7 +51,6 @@ public class SecurityCameraVision : MonoBehaviour
             return;
         }
 
-
         bool wasDetected = IsDetecting;
         IsDetecting = IsPlayerInSight();
 
@@ -69,25 +65,21 @@ public class SecurityCameraVision : MonoBehaviour
         IsDetecting = false;
     }
 
-
     private bool IsPlayerInSight()
     {
         Vector3 cameraPosition = transform.position;
 
         Bounds playerBounds = playerController.bounds;
 
-
         Vector3 playerTarget = playerBounds.center;
         playerTarget.y = playerBounds.max.y - targetTopInset;
 
         Vector3 toPlayer = playerTarget - cameraPosition;
 
-
         if (toPlayer.sqrMagnitude > viewDistance * viewDistance)
         {
             return false;
         }
-
 
         float angle = Vector3.Angle(transform.forward, toPlayer);
         if (angle > viewAngle / 2f)
@@ -95,10 +87,8 @@ public class SecurityCameraVision : MonoBehaviour
             return false;
         }
 
-
-        bool isBlocked = Physics.Linecast(cameraPosition, 
+        bool isBlocked = Physics.Linecast(cameraPosition,
             playerTarget, obstacleMask, QueryTriggerInteraction.Ignore);
-
 
         return !isBlocked;
     }

@@ -10,17 +10,21 @@ public class EnemyTrigger : MonoBehaviour
 
     private void Awake()
     {
-        //ゲーム開始時はゲームオーバーパネルを非表示
-        if (gameOverPanel != null)
+        if (gameOverPanel == null)
         {
-            gameOverPanel.SetActive(false);
+            Debug.LogError("GameOverPanelが設定されていません。", this);
+            enabled = false;
+            return;
         }
+
+        //ゲーム開始時はゲームオーバーパネルを非表示
+        gameOverPanel.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
-        //すでにゲームオーバーになっている場合は処理を行わない
-        if (isGameOver)
+        //無効化されている場合や、すでにゲームオーバーになっている場合は処理しない
+        if (!isActiveAndEnabled || isGameOver)
         {
             return;
         }
@@ -42,13 +46,6 @@ public class EnemyTrigger : MonoBehaviour
         player.enabled = false;
 
         //ゲームオーバー画面を表示
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(true);
-        }
-        else
-        {
-            Debug.LogWarning("GameOverPanelが設定されていません", this);
-        }
+        gameOverPanel.SetActive(true);
     }
 }

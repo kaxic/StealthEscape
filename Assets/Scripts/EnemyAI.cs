@@ -15,21 +15,17 @@ public class EnemyAI : MonoBehaviour
         Investigate, //音や監視カメラからの情報を調査
     }
 
-
     [Header("References")]
     [SerializeField] private Transform[] waypoints;
     [SerializeField] private PlayerMovement playerMovement;
-
 
     [Header("Movement")]
     [SerializeField, Min(0f)] private float patrolSpeed = 2f;
     [SerializeField, Min(0f)] private float chaseSpeed = 4f;
     [SerializeField, Min(0f)] private float chaseUpdateInterval = 0.3f;
 
-
     [Header("Detection")]
     [SerializeField, Min(0f)] private float loseSightDelay = 1f;
-
 
     [Header("Search")]
     [SerializeField, Min(0f)] private float searchWaitTime = 3f;
@@ -37,12 +33,10 @@ public class EnemyAI : MonoBehaviour
     [SerializeField, Min(0f)] private float searchLookSpeed = 2f;
     [SerializeField, Min(0f)] private float searchTurnSpeed = 180f;
 
-
     [Header("Investigate")]
-    [SerializeField,Min(0f)] private float investigateWaitTime = 2f;
+    [SerializeField, Min(0f)] private float investigateWaitTime = 2f;
     [SerializeField, Min(0.1f)] private float investigateRetargetCooldown = 0.75f;
     [SerializeField, Min(0f)] private float investigateRetargetMinDistance = 1.5f;
-
 
     private NavMeshAgent agent;
     private EnemyVision enemyVision;
@@ -55,12 +49,11 @@ public class EnemyAI : MonoBehaviour
     public string CurrentStateName => currentState.ToString();
 
     public bool IsChasing => currentState == EnemyState.Chase;
-
+    public bool IsInvestigatingOrSearching => currentState == EnemyState.Investigate || currentState == EnemyState.Search;
 
     private int waypointIndex = 0;
     private float chaseTimer = 0f;
     private float lostSightTimer = 0f;
-
 
     //最後にプレイヤーを発見した位置
     private Vector3 lastKnownPosition;
@@ -76,7 +69,6 @@ public class EnemyAI : MonoBehaviour
 
     //見回しを開始してから経過した時間
     private float searchLookElapsed = 0f;
-
 
     //現在の調査先
     private Vector3 investigatePosition;
@@ -95,7 +87,6 @@ public class EnemyAI : MonoBehaviour
 
     //次に調査先を更新できる時刻
     private float nextInvestigateRetargetTime = 0f;
-
 
     private void Awake()
     {
@@ -156,11 +147,9 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-
         agent.speed = patrolSpeed;
         agent.updateRotation = true;
         agent.isStopped = false;
-
 
         MoveToWayPoint();
     }
@@ -185,7 +174,6 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-
         //プレイヤーが視界内にいるか
         bool canSeePlayer = enemyVision.isActiveAndEnabled && enemyVision.IsDetecting;
 
@@ -199,7 +187,6 @@ public class EnemyAI : MonoBehaviour
 
             //見失った時間をリセット
             lostSightTimer = 0f;
-
 
             if (currentState != EnemyState.Chase)
             {
@@ -216,12 +203,11 @@ public class EnemyAI : MonoBehaviour
             //見失ってる時間を加算
             lostSightTimer += Time.deltaTime;
 
-            if(lostSightTimer < loseSightDelay)
+            if (lostSightTimer < loseSightDelay)
             {
                 UpdateChase();
                 return;
             }
-
 
             EnterSearch();
             return;
@@ -245,7 +231,6 @@ public class EnemyAI : MonoBehaviour
         UpdatePatrol();
     }
 
-
     //プレイヤーの足元のデータを返す
     private Vector3 GetPlayerFootPosition()
     {
@@ -254,7 +239,6 @@ public class EnemyAI : MonoBehaviour
 
         return position;
     }
-
 
     private void EnterPatrol()
     {
@@ -286,22 +270,18 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-
         waypointIndex = (waypointIndex + 1) % waypoints.Length;
 
         MoveToWayPoint();
     }
 
-
     private void EnterChase()
     {
         currentState = EnemyState.Chase;
 
-
         agent.speed = chaseSpeed;
         agent.updateRotation = true;
         agent.isStopped = false;
-
 
         chaseTimer = 0f;
 
@@ -311,7 +291,6 @@ public class EnemyAI : MonoBehaviour
     private void UpdateChase()
     {
         chaseTimer -= Time.deltaTime;
-
 
         if (chaseTimer > 0f)
         {
@@ -324,7 +303,6 @@ public class EnemyAI : MonoBehaviour
         SafeNavMeshMove.TryMove(agent, lastKnownPosition);
     }
 
-
     private void EnterSearch()
     {
         currentState = EnemyState.Search;
@@ -332,7 +310,6 @@ public class EnemyAI : MonoBehaviour
         agent.speed = patrolSpeed;
         agent.updateRotation = true;
         agent.isStopped = false;
-
 
         searchArrived = false;
         searchTimer = searchWaitTime;
@@ -374,7 +351,6 @@ public class EnemyAI : MonoBehaviour
                 return;
             }
 
-
             //捜索地点に到着
             searchArrived = true;
             StopMovement();
@@ -396,10 +372,8 @@ public class EnemyAI : MonoBehaviour
 
         UpdateLookRotation(searchStartRotation, searchLookElapsed);
 
-
         //捜索の残り時間を減らす
         searchTimer -= Time.deltaTime;
-
 
         //設定した捜索時間が経過したら巡回に戻る
         if (searchTimer <= 0f)
@@ -407,7 +381,6 @@ public class EnemyAI : MonoBehaviour
             EnterPatrol();
         }
     }
-
 
     private void EnterInvestigate(Vector3 targetPosition)
     {
@@ -441,7 +414,6 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-
         Debug.Log("調査を開始しました。");
     }
 
@@ -466,7 +438,6 @@ public class EnemyAI : MonoBehaviour
                 return;
             }
 
-
             //目的地に到着
             investigateArrived = true;
 
@@ -490,10 +461,8 @@ public class EnemyAI : MonoBehaviour
 
         UpdateLookRotation(investigateStartRotation, investigateLookElapsed);
 
-
         //残り時間を減らす
         investigateTimer -= Time.deltaTime;
-
 
         //終了後に巡回に戻る
         if (investigateTimer <= 0f)
@@ -502,7 +471,6 @@ public class EnemyAI : MonoBehaviour
             EnterPatrol();
         }
     }
-
 
     private void MoveToWayPoint()
     {
@@ -515,7 +483,6 @@ public class EnemyAI : MonoBehaviour
             enabled = false;
             return;
         }
-
 
         //安全な経路設定を試みる
         bool success = SafeNavMeshMove.TryMove(agent, target.position);
@@ -544,7 +511,7 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-        if (!isActiveAndEnabled || playerMovement == null || !playerMovement.enabled) 
+        if (!isActiveAndEnabled || playerMovement == null || !playerMovement.enabled)
         {
             return;
         }
@@ -558,7 +525,6 @@ public class EnemyAI : MonoBehaviour
         {
             return;
         }
-
 
         EnterInvestigate(playerPosition);
     }
@@ -580,7 +546,6 @@ public class EnemyAI : MonoBehaviour
         {
             return;
         }
-
 
         //視覚でプレイヤーを発見している時は視覚を優先
         if (enemyVision != null && enemyVision.isActiveAndEnabled && enemyVision.IsDetecting)
@@ -612,7 +577,6 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-
         //前回の調査先からの距離を調べる
         Vector3 difference = soundPosition - investigatePosition;
         difference.y = 0f;
@@ -620,11 +584,10 @@ public class EnemyAI : MonoBehaviour
         float minDistanceSqr = investigateRetargetMinDistance * investigateRetargetMinDistance;
 
         //現在の調査先と音の位置が近ければ更新しない
-        if(difference.sqrMagnitude < minDistanceSqr)
+        if (difference.sqrMagnitude < minDistanceSqr)
         {
             return;
         }
-
 
         //次に更新できる時刻
         nextInvestigateRetargetTime = Time.time + investigateRetargetCooldown;
@@ -632,7 +595,6 @@ public class EnemyAI : MonoBehaviour
         //移動を再開
         agent.isStopped = false;
         agent.updateRotation = true;
-
 
         //新しい経路を設定
         bool success = SafeNavMeshMove.TryMove(agent, soundPosition);
@@ -646,7 +608,6 @@ public class EnemyAI : MonoBehaviour
             return;
         }
 
-
         //調査先を更新
         investigatePosition = soundPosition;
 
@@ -657,13 +618,12 @@ public class EnemyAI : MonoBehaviour
         Debug.Log($"調査先を{soundPosition}に変更しました。");
     }
 
-    private void UpdateLookRotation(Quaternion startRotation,float elapsed)
+    private void UpdateLookRotation(Quaternion startRotation, float elapsed)
     {
         float lookAngle = Mathf.Sin(elapsed * searchLookSpeed) * searchLookAngle;
         Quaternion targetRotation = startRotation * Quaternion.Euler(0f, lookAngle, 0f);
 
-
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, 
+        transform.rotation = Quaternion.RotateTowards(transform.rotation,
             targetRotation, searchTurnSpeed * Time.deltaTime);
     }
 }

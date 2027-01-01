@@ -8,12 +8,9 @@ public class GoalTrigger : MonoBehaviour
     [SerializeField] private GameObject clearPanel;
     [SerializeField] private LockedDoor lockedDoor;
 
-
     private bool isCleared = false;
 
-
     public bool IsCleared => isCleared;
-
 
     private void Awake()
     {
@@ -24,7 +21,6 @@ public class GoalTrigger : MonoBehaviour
             enabled = false;
             return;
         }
-
 
         BoxCollider goalCollider = GetComponent<BoxCollider>();
         Rigidbody goalBody = GetComponent<Rigidbody>();
@@ -37,49 +33,42 @@ public class GoalTrigger : MonoBehaviour
             return;
         }
 
-
         clearPanel.SetActive(false);
     }
 
     private void OnTriggerEnter(Collider other)
     {
         //すでにクリア済みの場合は処理を行わない
-        if (!isActiveAndEnabled || isCleared) 
+        if (!isActiveAndEnabled || isCleared)
         {
             return;
         }
-
 
         //接触したオブジェクトがプレイヤーかどうかを判定
-        if (!other.TryGetComponent(out PlayerMovement player) || !player.enabled) 
+        if (!other.TryGetComponent(out PlayerMovement player) || !player.enabled)
         {
             return;
         }
 
-
-        if (!other.TryGetComponent(out PlayerInventory inventory) || !inventory.HasKey) 
+        if (!other.TryGetComponent(out PlayerInventory inventory) || !inventory.HasKey)
         {
             Debug.Log("ゴールするには鍵が必要です。");
             return;
         }
 
-
-        if (!lockedDoor.IsOpen) 
+        if (!lockedDoor.IsOpen)
         {
             Debug.Log("ゴールするには扉を開ける必要があります。");
             return;
         }
 
-
         //クリア処理
         isCleared = true;
-
 
         //プレイヤーの移動を停止
         player.enabled = false;
         //クリアパネルを表示
         clearPanel.SetActive(true);
-
 
         Debug.Log("ステージをクリアしました。");
 

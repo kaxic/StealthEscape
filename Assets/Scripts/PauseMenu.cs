@@ -9,11 +9,9 @@ public class PauseMenu : MonoBehaviour
     [Header("References")]
     [SerializeField] private NavMeshAgent[] enemyAgents;
 
-
     [Header("UI")]
     [SerializeField] private GameObject pausePanel;
     [SerializeField] private Button resumeButton;
-
 
     public static bool IsPaused { get; private set; }
 
@@ -21,14 +19,12 @@ public class PauseMenu : MonoBehaviour
 
     public static bool BlocksGameplay => IsPaused || Time.frameCount == resumeFrame;
 
-
     private readonly List<NavMeshAgent> pausedAgents = new List<NavMeshAgent>();
     private bool ownsPause = false;
 
-
     private void Awake()
     {
-        if (pausePanel == null || resumeButton == null || 
+        if (pausePanel == null || resumeButton == null ||
             enemyAgents == null || enemyAgents.Length == 0)
         {
             Debug.LogError("PauseMenuの参照が不足しています。", this);
@@ -37,8 +33,7 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
-
-        foreach (NavMeshAgent agent in enemyAgents) 
+        foreach (NavMeshAgent agent in enemyAgents)
         {
             if (agent == null)
             {
@@ -64,7 +59,6 @@ public class PauseMenu : MonoBehaviour
         ResumeGame();
     }
 
-
     public void PauseGame()
     {
         if (!isActiveAndEnabled || IsPaused)
@@ -75,7 +69,6 @@ public class PauseMenu : MonoBehaviour
         IsPaused = true;
         ownsPause = true;
 
-
         foreach (NavMeshAgent agent in enemyAgents)
         {
             if (agent.isActiveAndEnabled && agent.isOnNavMesh && !agent.isStopped)
@@ -85,10 +78,8 @@ public class PauseMenu : MonoBehaviour
             }
         }
 
-
         Time.timeScale = 0f;
         AudioListener.pause = true;
-
 
         pausePanel.SetActive(true);
         resumeButton.Select();
@@ -101,8 +92,7 @@ public class PauseMenu : MonoBehaviour
             return;
         }
 
-
-        foreach (NavMeshAgent agent in pausedAgents) 
+        foreach (NavMeshAgent agent in pausedAgents)
         {
             if (agent != null && agent.isActiveAndEnabled && agent.isOnNavMesh)
             {
@@ -111,7 +101,6 @@ public class PauseMenu : MonoBehaviour
         }
 
         pausedAgents.Clear();
-
 
         IsPaused = false;
         ownsPause = false;

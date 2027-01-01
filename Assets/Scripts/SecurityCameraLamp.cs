@@ -9,17 +9,14 @@ public class SecurityCameraLamp : MonoBehaviour
     [SerializeField] private Renderer lensRenderer;
     [SerializeField] private PlayerMovement playerMovement;
 
-
     [Header("Materials")]
     [SerializeField] private Material normalMaterial;
     [SerializeField] private Material suspiciousMaterial;
     [SerializeField] private Material detectedMaterial;
     [SerializeField] private Material offlineMaterial;
 
-
     private SecurityCameraAwareness cameraAwareness;
     private SecurityCameraShutdown cameraShutdown;
-
 
     private void Awake()
     {
@@ -27,15 +24,14 @@ public class SecurityCameraLamp : MonoBehaviour
         cameraShutdown = GetComponent<SecurityCameraShutdown>();
 
         if (lensRenderer == null || playerMovement == null ||
-            normalMaterial == null || suspiciousMaterial == null || detectedMaterial == null || 
-            offlineMaterial == null) 
+            normalMaterial == null || suspiciousMaterial == null || detectedMaterial == null ||
+            offlineMaterial == null)
         {
             Debug.LogError("監視カメラのランプの参照が不足しています。", this);
 
             enabled = false;
             return;
         }
-
 
         lensRenderer.sharedMaterial = normalMaterial;
     }
@@ -47,7 +43,6 @@ public class SecurityCameraLamp : MonoBehaviour
             return;
         }
 
-
         Material nextMaterial = GetStatusMaterial();
         if (lensRenderer.sharedMaterial != nextMaterial)
         {
@@ -55,10 +50,9 @@ public class SecurityCameraLamp : MonoBehaviour
         }
     }
 
-
     private Material GetStatusMaterial()
     {
-        if (cameraShutdown.IsShutdown) 
+        if (cameraShutdown.IsShutdown)
         {
             return offlineMaterial;
         }
@@ -66,7 +60,6 @@ public class SecurityCameraLamp : MonoBehaviour
         {
             return normalMaterial;
         }
-
 
         if (cameraAwareness.IsAtMaximum)
         {

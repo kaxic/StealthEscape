@@ -12,12 +12,11 @@ public class EnemyStateDisplay : MonoBehaviour
     private string[] displayedStates;
     private string[] stateLines;
 
-
     private void Awake()
     {
         stateText = GetComponent<TextMeshProUGUI>();
 
-        if (enemies == null || enemies.Length == 0) 
+        if (enemies == null || enemies.Length == 0)
         {
             Debug.LogError("Enemyが設定されていません。", this);
 
@@ -25,7 +24,7 @@ public class EnemyStateDisplay : MonoBehaviour
             return;
         }
 
-        for(int i = 0; i < enemies.Length; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
             if (enemies[i] == null)
             {
@@ -36,7 +35,6 @@ public class EnemyStateDisplay : MonoBehaviour
             }
         }
 
-
         displayedStates = new string[enemies.Length];
         stateLines = new string[enemies.Length];
     }
@@ -45,7 +43,7 @@ public class EnemyStateDisplay : MonoBehaviour
     {
         bool hasChanged = false;
 
-        for(int i = 0; i < enemies.Length; i++)
+        for (int i = 0; i < enemies.Length; i++)
         {
             string stateName = enemies[i].CurrentStateName;
 
@@ -54,10 +52,9 @@ public class EnemyStateDisplay : MonoBehaviour
                 continue;
             }
 
-
             displayedStates[i] = stateName;
 
-            stateLines[i] = enemies[i].gameObject.name + " : " + stateName.ToUpperInvariant();
+            stateLines[i] = enemies[i].gameObject.name + ": " + stateName.ToUpperInvariant();
 
             hasChanged = true;
         }

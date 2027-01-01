@@ -9,27 +9,21 @@ public class PlayerFootsteps : MonoBehaviour
     [SerializeField, Min(0.05f)] private float stepInterval = 0.5f;
     [SerializeField, Min(0f)] private float minimumMoveSpeed = 0.2f;
 
-
     [Header("Hearing Range")]
     [SerializeField, Min(0f)] private float walkHearingRadius = 6f;
-    [SerializeField, Min(0f)] private float crouchHearingRadius = 2f; 
-
+    [SerializeField, Min(0f)] private float crouchHearingRadius = 2f;
 
     [Header("Debug")]
     [SerializeField] private bool showDebugLog = true;
 
-
     //足音発生を他のスクリプトに通知するイベント
     public event Action<Vector3, float> FootstepOccurred;
-
 
     private PlayerMovement playerMovement;
     private CharacterController controller;
 
-
     //次の足音までの残り時間
     private float stepTimer = 0f;
-
 
     private void Awake()
     {
@@ -45,7 +39,7 @@ public class PlayerFootsteps : MonoBehaviour
             return;
         }
 
-        if(!playerMovement.enabled)
+        if (!playerMovement.enabled)
         {
             stepTimer = 0f;
             return;
@@ -66,11 +60,10 @@ public class PlayerFootsteps : MonoBehaviour
             return;
         }
 
-
         //次の足音までの時間を減らす
         stepTimer -= Time.deltaTime;
 
-        if(stepTimer > 0f)
+        if (stepTimer > 0f)
         {
             return;
         }
@@ -99,7 +92,6 @@ public class PlayerFootsteps : MonoBehaviour
         {
             Debug.Log($"足音（{moveType}）が発生しました。聴覚範囲={hearingRadius} 位置={footPosition}");
         }
-
 
         //他のスクリプトへ足音発生を通知
         FootstepOccurred?.Invoke(footPosition, hearingRadius);

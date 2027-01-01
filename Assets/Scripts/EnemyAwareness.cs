@@ -7,21 +7,16 @@ public class EnemyAwareness : MonoBehaviour
     //警戒度の最大値
     public const float MaxAwareness = 100f;
 
-
     [Header("References")]
     [SerializeField] private PlayerMovement playerMovement;
-
 
     [Header("Awareness")]
     [SerializeField, Min(0f)] private float increasePerSecond = 66.67f;
     [SerializeField, Min(0f)] private float crouchIncreasePerSecond = 33.33f;
     [SerializeField, Min(0f)] private float decreasePerSecond = 50f;
 
-
     [Header("Runtime Debug")]
     [SerializeField, Range(0f, MaxAwareness)] private float awareness = 0f;
-
-
 
     private EnemyVision enemyVision;
 
@@ -44,7 +39,6 @@ public class EnemyAwareness : MonoBehaviour
             enabled = false;
             return;
         }
-
 
         //最初は警戒度0
         awareness = 0f;

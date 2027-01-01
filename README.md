@@ -2,7 +2,7 @@
 
 監視ロボットとカメラの目をかいくぐり、研究施設から脱出する3Dステルスゲームです。2つのステージそれぞれで鍵を拾い、扉を開け、低い通路をしゃがんで出口へ向かいます。
 
-[Windows版のリリースページ](https://github.com/kaxic/StealthEscape/releases/tag/v1.0) · [Windows x64版 ZIP](https://github.com/kaxic/StealthEscape/releases/download/v1.0/StealthEscape_v1.0_Windows_x64.zip)
+[Windows版のリリースページ](https://github.com/kaxic/StealthEscape/releases/tag/v1.0.1) · [Windows x64版 ZIP](https://github.com/kaxic/StealthEscape/releases/download/v1.0.1/StealthEscape_v1.0.1_Windows_x64.zip)
 
 ![タイトル画面](docs/screenshots/Title.png)
 

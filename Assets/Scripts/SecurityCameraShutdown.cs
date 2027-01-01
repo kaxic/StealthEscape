@@ -8,22 +8,17 @@ public class SecurityCameraShutdown : MonoBehaviour
     [Header("References")]
     [SerializeField] private PlayerMovement playerMovement;
 
-
     [Header("Shutdown")]
     [SerializeField, Min(0.1f)] private float shutdownDuration = 5f;
-
 
     [Header("Runtime Debug")]
     [SerializeField] private float remainingTime = 0f;
 
-
     private SecurityCameraScan cameraScan;
     private SecurityCameraVision cameraVision;
 
-
     public bool IsShutdown => remainingTime > 0f;
     public float RemainingTime => remainingTime;
-
 
     private void Awake()
     {
@@ -54,7 +49,6 @@ public class SecurityCameraShutdown : MonoBehaviour
             return;
         }
 
-
         remainingTime = Mathf.Max(0f, remainingTime - Time.deltaTime);
 
         if (!IsShutdown)
@@ -62,7 +56,6 @@ public class SecurityCameraShutdown : MonoBehaviour
             ResumeCamera();
         }
     }
-
 
     public bool TryShutdown()
     {
@@ -75,7 +68,6 @@ public class SecurityCameraShutdown : MonoBehaviour
         {
             return false;
         }
-
 
         remainingTime = shutdownDuration;
 

@@ -8,31 +8,26 @@ public class PlayerVisualPresenter : MonoBehaviour
     [SerializeField] private Transform playerModelRoot;
     [SerializeField] private Animator characterAnimator;
 
-
     [Header("Animation Settings")]
     [SerializeField, Min(0f)] private float speedDampTime = 0.1f;
 
-
     [Header("Rotation Settings")]
     [SerializeField, Min(0f)] private float rotationSpeed = 720f;
-
 
     private PlayerMovement playerMovement;
     private CharacterController characterController;
 
     private const float MinimumMovementSpeed = 0.05f;
 
-
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
     private static readonly int CrouchingHash = Animator.StringToHash("Crouching");
-
 
     private void Awake()
     {
         playerMovement = GetComponent<PlayerMovement>();
         characterController = GetComponent<CharacterController>();
 
-        if (playerModelRoot == null || characterAnimator == null) 
+        if (playerModelRoot == null || characterAnimator == null)
         {
             Debug.LogError("PlayerVisualPresenter: 参照が不足しています。", this);
 
@@ -54,7 +49,6 @@ public class PlayerVisualPresenter : MonoBehaviour
             return;
         }
 
-
         characterAnimator.speed = 1f;
 
         Vector3 horizontalVelocity = characterController.velocity;
@@ -66,7 +60,6 @@ public class PlayerVisualPresenter : MonoBehaviour
         characterAnimator.SetFloat(SpeedHash, normalizedSpeed, speedDampTime, Time.deltaTime);
         characterAnimator.SetBool(CrouchingHash, playerMovement.IsCrouching);
 
-
         if (horizontalVelocity.sqrMagnitude < MinimumMovementSpeed * MinimumMovementSpeed)
         {
             return;
@@ -74,7 +67,7 @@ public class PlayerVisualPresenter : MonoBehaviour
 
         Quaternion targetRotation = Quaternion.LookRotation(horizontalVelocity.normalized, Vector3.up);
 
-        playerModelRoot.rotation = Quaternion.RotateTowards(playerModelRoot.rotation, 
+        playerModelRoot.rotation = Quaternion.RotateTowards(playerModelRoot.rotation,
             targetRotation, rotationSpeed * Time.deltaTime);
     }
 }

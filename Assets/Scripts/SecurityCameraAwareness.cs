@@ -6,32 +6,25 @@ public class SecurityCameraAwareness : MonoBehaviour
 {
     public const float MaxAwareness = EnemyAwareness.MaxAwareness;
 
-
     [Header("References")]
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private EnemyAI[] enemies;
-
 
     [Header("Awareness")]
     [SerializeField, Min(0f)] private float increasePerSecond = 66.67f;
     [SerializeField, Min(0f)] private float crouchIncreasePerSecond = 33.33f;
     [SerializeField, Min(0f)] private float decreasePerSecond = 50f;
 
-
     [Header("Runtime Debug")]
     [SerializeField, Range(0f, MaxAwareness)] private float awareness = 0f;
-
 
     private SecurityCameraVision cameraVision;
     private CharacterController playerController;
 
-
     public float CurrentAwareness => awareness;
     public bool IsAtMaximum => awareness >= MaxAwareness;
 
-
     private bool hasReported = false;
-
 
     private void Awake()
     {
@@ -45,7 +38,6 @@ public class SecurityCameraAwareness : MonoBehaviour
             return;
         }
 
-
         playerController = playerMovement.GetComponent<CharacterController>();
 
         if (playerController == null)
@@ -55,7 +47,6 @@ public class SecurityCameraAwareness : MonoBehaviour
             enabled = false;
             return;
         }
-
 
         foreach (EnemyAI enemy in enemies)
         {
@@ -67,7 +58,6 @@ public class SecurityCameraAwareness : MonoBehaviour
                 return;
             }
         }
-
 
         awareness = 0f;
         hasReported = false;
@@ -86,7 +76,6 @@ public class SecurityCameraAwareness : MonoBehaviour
             return;
         }
 
-
         bool canSeePlayer = cameraVision.isActiveAndEnabled && cameraVision.IsDetecting;
         float targetAwareness = canSeePlayer ? MaxAwareness : 0f;
 
@@ -99,7 +88,6 @@ public class SecurityCameraAwareness : MonoBehaviour
         {
             changeSpeed = decreasePerSecond;
         }
-
 
         awareness = Mathf.MoveTowards(awareness, targetAwareness, changeSpeed * Time.deltaTime);
 
@@ -115,12 +103,10 @@ public class SecurityCameraAwareness : MonoBehaviour
         }
     }
 
-
     private void ReportDetection()
     {
         Vector3 playerPosition = playerMovement.transform.position;
         playerPosition.y = playerController.bounds.min.y;
-
 
         foreach (EnemyAI enemy in enemies)
         {

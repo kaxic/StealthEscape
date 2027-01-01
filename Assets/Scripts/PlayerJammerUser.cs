@@ -9,10 +9,8 @@ public class PlayerJammerUser : MonoBehaviour
     [Header("References")]
     [SerializeField] private SecurityCameraShutdown cameraShutdown;
 
-
     private PlayerMovement playerMovement;
     private PlayerInventory playerInventory;
-
 
     private void Awake()
     {
@@ -39,7 +37,6 @@ public class PlayerJammerUser : MonoBehaviour
         {
             return;
         }
-
 
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null || !keyboard.hKey.wasPressedThisFrame)

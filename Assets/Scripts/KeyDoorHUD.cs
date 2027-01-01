@@ -8,13 +8,11 @@ public class KeyDoorHUD : MonoBehaviour
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private LockedDoor lockedDoor;
 
-
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI keyStatusText;
     [SerializeField] private TextMeshProUGUI doorHintText;
     [SerializeField] private GameObject objectivePanel;
     [SerializeField] private TextMeshProUGUI objectiveText;
-
 
     private void Awake()
     {
@@ -44,17 +42,15 @@ public class KeyDoorHUD : MonoBehaviour
         SetVisible(keyStatusText.gameObject, true);
         SetVisible(objectivePanel, true);
 
-
         bool hasKey = playerInventory.HasKey;
         bool isDoorOpen = lockedDoor.IsOpen;
 
         string keyMessage = hasKey ? "KEY: ACQUIRED" : "KEY: NONE";
-        if (keyStatusText.text != keyMessage) 
+        if (keyStatusText.text != keyMessage)
         {
             keyStatusText.text = keyMessage;
         }
         keyStatusText.color = hasKey ? Color.green : Color.white;
-
 
         string doorMessage = null;
         if (lockedDoor.IsPlayerInRange)
@@ -69,7 +65,6 @@ public class KeyDoorHUD : MonoBehaviour
             }
         }
 
-
         bool showHint = doorMessage != null;
         if (showHint && doorHintText.text != doorMessage)
         {
@@ -78,7 +73,6 @@ public class KeyDoorHUD : MonoBehaviour
         doorHintText.color = isDoorOpen ? Color.green : Color.yellow;
 
         SetVisible(doorHintText.gameObject, showHint);
-
 
         string objectiveMessage;
         if (!hasKey)
@@ -99,7 +93,6 @@ public class KeyDoorHUD : MonoBehaviour
             objectiveText.text = objectiveMessage;
         }
     }
-
 
     private void SetVisible(GameObject target, bool visible)
     {

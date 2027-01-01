@@ -7,10 +7,8 @@ public class LockedDoor : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private PlayerInventory playerInventory;
 
-
     [Header("Interaction")]
     [SerializeField, Min(0.1f)] private float interactionDistance = 2f;
-
 
     private bool isOpen = false;
     public bool IsOpen => isOpen;
@@ -27,18 +25,16 @@ public class LockedDoor : MonoBehaviour
             Vector3 toPlayer = playerMovement.transform.position - transform.position;
             toPlayer.y = 0f;
 
-
             return toPlayer.sqrMagnitude <= interactionDistance * interactionDistance;
         }
     }
-
 
     private void Awake()
     {
         if (playerMovement == null || playerInventory == null)
         {
             Debug.LogError("LockedDoorのPlayer参照が不足しています。", this);
-            
+
             enabled = false;
             return;
         }
@@ -57,19 +53,16 @@ public class LockedDoor : MonoBehaviour
             return;
         }
 
-
         Keyboard keyboard = Keyboard.current;
-        if (keyboard == null || !keyboard.eKey.wasPressedThisFrame) 
+        if (keyboard == null || !keyboard.eKey.wasPressedThisFrame)
         {
             return;
         }
-
 
         if (!IsPlayerInRange)
         {
             return;
         }
-
 
         if (!playerInventory.HasKey)
         {
@@ -79,7 +72,6 @@ public class LockedDoor : MonoBehaviour
 
         OpenDoor();
     }
-
 
     private void OpenDoor()
     {

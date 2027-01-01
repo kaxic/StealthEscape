@@ -6,7 +6,6 @@ public class CameraFollow : MonoBehaviour
 
     [SerializeField] private Vector3 offset = new Vector3(0f, 12f, -9f);
 
-
     private void Awake()
     {
         if (target == null)

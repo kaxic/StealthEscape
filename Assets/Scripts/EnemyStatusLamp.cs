@@ -7,21 +7,18 @@ public class EnemyStatusLamp : MonoBehaviour
     [SerializeField] private Renderer statusLamp;
     [SerializeField] private PlayerMovement playerMovement;
 
-
     [Header("Materials")]
     [SerializeField] private Material patrolMaterial;
     [SerializeField] private Material cautionMaterial;
     [SerializeField] private Material chaseMaterial;
 
-
     private EnemyAI enemyAI;
-
 
     private void Awake()
     {
         enemyAI = GetComponent<EnemyAI>();
 
-        if (statusLamp == null || playerMovement == null || 
+        if (statusLamp == null || playerMovement == null ||
             patrolMaterial == null || cautionMaterial == null || chaseMaterial == null)
         {
             Debug.LogError("警告ランプの参照が不足しています。", this);
@@ -40,14 +37,12 @@ public class EnemyStatusLamp : MonoBehaviour
             return;
         }
 
-
         Material nextMaterial = GetStatusMaterial();
-        if (statusLamp.sharedMaterial != nextMaterial) 
+        if (statusLamp.sharedMaterial != nextMaterial)
         {
             statusLamp.sharedMaterial = nextMaterial;
         }
     }
-
 
     private Material GetStatusMaterial()
     {
@@ -56,15 +51,10 @@ public class EnemyStatusLamp : MonoBehaviour
             return chaseMaterial;
         }
 
-
-        string state = enemyAI.CurrentStateName;
-
-        if (string.Equals(state, "Search", System.StringComparison.OrdinalIgnoreCase) || 
-            string.Equals(state, "Investigate", System.StringComparison.OrdinalIgnoreCase))
+        if (enemyAI.IsInvestigatingOrSearching)
         {
             return cautionMaterial;
         }
-
 
         return patrolMaterial;
     }

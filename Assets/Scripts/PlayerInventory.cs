@@ -10,13 +10,11 @@ public class PlayerInventory : MonoBehaviour
     public bool HasKey => hasKey;
     public bool HasJammer => hasJammer;
 
-
     private void Awake()
     {
         hasKey = false;
         hasJammer = false;
     }
-
 
     //鍵の取得を試みる
     public bool TryAcquireKey()
@@ -43,7 +41,6 @@ public class PlayerInventory : MonoBehaviour
             return false;
         }
 
-
         hasJammer = true;
 
         Debug.Log("監視妨害装置を取得しました。");
@@ -59,7 +56,6 @@ public class PlayerInventory : MonoBehaviour
         {
             return false;
         }
-
 
         hasJammer = false;
 

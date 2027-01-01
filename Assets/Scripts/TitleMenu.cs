@@ -7,7 +7,6 @@ public class TitleMenu : MonoBehaviour
 
     private bool isLoading = false;
 
-
     public void StartGame()
     {
         if (isLoading)
@@ -22,7 +21,6 @@ public class TitleMenu : MonoBehaviour
             return;
         }
 
-
         isLoading = true;
 
         SceneManager.LoadScene(FirstStageSceneName, LoadSceneMode.Single);
@@ -34,7 +32,6 @@ public class TitleMenu : MonoBehaviour
         {
             return;
         }
-
 
         Debug.Log("ゲームを終了します。");
 

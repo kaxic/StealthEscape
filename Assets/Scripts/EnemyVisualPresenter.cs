@@ -9,16 +9,13 @@ public class EnemyVisualPresenter : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private Animator characterAnimator;
 
-
     [Header("Animation Settings")]
     [SerializeField, Min(0f)] private float speedDampTime = 0.1f;
-
 
     private EnemyAI enemyAI;
     private NavMeshAgent agent;
 
     private static readonly int SpeedHash = Animator.StringToHash("Speed");
-
 
     private void Awake()
     {
@@ -47,7 +44,6 @@ public class EnemyVisualPresenter : MonoBehaviour
             return;
         }
 
-
         characterAnimator.speed = 1f;
 
         float actualSpeed = 0f;
@@ -62,14 +58,12 @@ public class EnemyVisualPresenter : MonoBehaviour
             targetSpeed = agent.speed;
         }
 
-
         float movementRate = 0f;
 
         if (targetSpeed > 0.01f)
         {
             movementRate = Mathf.Clamp01(actualSpeed / targetSpeed);
         }
-
 
         float animatorSpeed = enemyAI.IsChasing ? movementRate : movementRate * 0.5f;
 

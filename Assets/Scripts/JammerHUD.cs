@@ -8,19 +8,16 @@ public class JammerHUD : MonoBehaviour
     [SerializeField] private PlayerInventory playerInventory;
     [SerializeField] private SecurityCameraShutdown cameraShutdown;
 
-
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI jammerCountText;
     [SerializeField] private TextMeshProUGUI jammerStatusText;
 
-
     private bool? displayedHasJammer;
     private int? displayedRemainingSecond;
 
-
     private void Awake()
     {
-        if (playerMovement == null || playerInventory == null || cameraShutdown == null || 
+        if (playerMovement == null || playerInventory == null || cameraShutdown == null ||
             jammerCountText == null || jammerStatusText == null)
         {
             Debug.LogError("JammerHUDの参照が不足しています。", this);
@@ -29,7 +26,6 @@ public class JammerHUD : MonoBehaviour
             return;
         }
     }
-
 
     private void LateUpdate()
     {
@@ -41,30 +37,27 @@ public class JammerHUD : MonoBehaviour
             return;
         }
 
-
         bool hasJammer = playerInventory.HasJammer;
 
         if (displayedHasJammer != hasJammer)
         {
-            jammerCountText.text = hasJammer ? "JAMMER : 1" : "JAMMER : 0";
+            jammerCountText.text = hasJammer ? "JAMMER: 1" : "JAMMER: 0";
             displayedHasJammer = hasJammer;
         }
 
         SetTextVisible(jammerCountText, true);
 
-
-        int remainingSeconds = cameraShutdown.IsShutdown ? 
+        int remainingSeconds = cameraShutdown.IsShutdown ?
             Mathf.CeilToInt(cameraShutdown.RemainingTime) : 0;
 
         if (displayedRemainingSecond != remainingSeconds)
         {
-            jammerStatusText.text = remainingSeconds > 0 ? $"CAMERA OFF : {remainingSeconds}s" : "H : USE";
+            jammerStatusText.text = remainingSeconds > 0 ? $"CAMERA OFF: {remainingSeconds}s" : "H: USE";
             displayedRemainingSecond = remainingSeconds;
         }
 
         SetTextVisible(jammerStatusText, hasJammer || remainingSeconds > 0);
     }
-
 
     private void SetTextVisible(TextMeshProUGUI targetText, bool visible)
     {

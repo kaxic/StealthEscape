@@ -1,6 +1,5 @@
 using UnityEngine;
 
-
 public enum GameSoundType
 {
     ItemPickup,
@@ -10,7 +9,6 @@ public enum GameSoundType
     StageClear,
     GameOver
 }
-
 
 [RequireComponent(typeof(AudioSource))]
 public class GameSoundEffects : MonoBehaviour
@@ -23,19 +21,16 @@ public class GameSoundEffects : MonoBehaviour
     [SerializeField] private AudioClip stageClearClip;
     [SerializeField] private AudioClip gameOverClip;
 
-
     private static GameSoundEffects instance;
-
 
     private AudioSource audioSource;
     private double nextAlertDspTime;
-
 
     private void Awake()
     {
         audioSource = GetComponent<AudioSource>();
 
-        if (itemPickupClip == null || doorUnlockClip == null || jammerUseClip == null || 
+        if (itemPickupClip == null || doorUnlockClip == null || jammerUseClip == null ||
             alertClip == null || stageClearClip == null || gameOverClip == null)
         {
             Debug.LogError("効果音の音源が不足しています。", this);
@@ -65,7 +60,6 @@ public class GameSoundEffects : MonoBehaviour
             instance = null;
         }
     }
-
 
     public static void Play(GameSoundType soundType)
     {

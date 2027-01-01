@@ -12,7 +12,6 @@ public class EnemyHearing : MonoBehaviour
     //敵が足音または囮の音を聞いたときに他のスクリプトへ通知する
     public event Action<Vector3> SoundHeard;
 
-
     private void OnEnable()
     {
         //Playerの足音イベントを購読
@@ -42,7 +41,6 @@ public class EnemyHearing : MonoBehaviour
         NoiseEventHub.NoiseEmitted -= OnNoiseEmitted;
     }
 
-
     private void OnFootstepOccurred(Vector3 soundPosition, float hearingRadius)
     {
         TryHearSound(soundPosition, hearingRadius, false);
@@ -60,7 +58,6 @@ public class EnemyHearing : MonoBehaviour
             return;
         }
 
-
         Vector3 toSound = soundPosition - transform.position;
         toSound.y = 0f;
 
@@ -72,13 +69,11 @@ public class EnemyHearing : MonoBehaviour
             return;
         }
 
-
         if (showDebugLog)
         {
             string soundType = isDecoy ? "囮の音" : "足音";
             Debug.Log($"{soundType}を聞きました。距離={toSound.magnitude:F2} 聴覚範囲={hearingRadius} 位置={soundPosition}");
         }
-
 
         SoundHeard?.Invoke(soundPosition);
     }

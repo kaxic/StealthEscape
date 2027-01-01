@@ -8,16 +8,13 @@ public class PlayerDecoyThrower : MonoBehaviour
     [Header("References")]
     [SerializeField] private NoiseDecoy decoyPrefab;
 
-
     [Header("Inventory")]
     [SerializeField, Min(0)] private int startingDecoys = 1;
 
-
     [Header("Runtime Debug")]
-    [SerializeField] int remainingDecoys;
+    [SerializeField] private int remainingDecoys;
 
     public int RemainingDecoys => remainingDecoys;
-
 
     [Header("Throw Settings")]
     [SerializeField, Min(0.01f)] private float throwImpulse = 1.2f;
@@ -25,17 +22,14 @@ public class PlayerDecoyThrower : MonoBehaviour
     [SerializeField, Min(0.1f)] private float spawnForwardDistance = 0.9f;
     [SerializeField] private float spawnHeightOffset = 0.15f;
 
-
     [Header("Spawn Safety")]
     [SerializeField, Min(0.01f)] private float spawnCheckRadius = 0.18f;
     [SerializeField] private LayerMask blockingLayers;
-
 
     private PlayerMovement playerMovement;
     private CharacterController playerController;
 
     private Vector3 lastMoveDirection;
-
 
     private void Awake()
     {
@@ -50,11 +44,10 @@ public class PlayerDecoyThrower : MonoBehaviour
             return;
         }
 
-
         Rigidbody prefabBody = decoyPrefab.GetComponent<Rigidbody>();
         SphereCollider prefabCollider = decoyPrefab.GetComponent<SphereCollider>();
 
-        if (prefabBody == null || prefabBody.isKinematic || 
+        if (prefabBody == null || prefabBody.isKinematic ||
             prefabCollider == null || prefabCollider.isTrigger)
         {
             Debug.LogError("NoiseDecoy Prefabの物理設定が不正です。", this);
@@ -62,7 +55,6 @@ public class PlayerDecoyThrower : MonoBehaviour
             enabled = false;
             return;
         }
-
 
         remainingDecoys = startingDecoys;
 
@@ -73,7 +65,6 @@ public class PlayerDecoyThrower : MonoBehaviour
         {
             lastMoveDirection = Vector3.forward;
         }
-
 
         lastMoveDirection.Normalize();
     }
@@ -91,7 +82,6 @@ public class PlayerDecoyThrower : MonoBehaviour
             return;
         }
 
-
         Vector3 horizontalVelocity = playerController.velocity;
         horizontalVelocity.y = 0f;
 
@@ -100,13 +90,11 @@ public class PlayerDecoyThrower : MonoBehaviour
             lastMoveDirection = horizontalVelocity.normalized;
         }
 
-
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null || !keyboard.gKey.wasPressedThisFrame)
         {
             return;
         }
-
 
         if (remainingDecoys <= 0)
         {
@@ -117,13 +105,11 @@ public class PlayerDecoyThrower : MonoBehaviour
         ThrowDecoy();
     }
 
-
     private void ThrowDecoy()
     {
         Vector3 origin = playerController.bounds.center + Vector3.up * spawnHeightOffset;
 
         Vector3 spawnPosition = origin + lastMoveDirection * spawnForwardDistance;
-
 
         bool blockedOnWay = Physics.SphereCast(origin, spawnCheckRadius, lastMoveDirection, out _,
             spawnForwardDistance, blockingLayers, QueryTriggerInteraction.Ignore);
@@ -136,21 +122,17 @@ public class PlayerDecoyThrower : MonoBehaviour
             return;
         }
 
-
         NoiseDecoy decoyInstance = Instantiate(decoyPrefab, spawnPosition, Quaternion.identity);
-
 
         SphereCollider decoyCollider = decoyInstance.GetComponent<SphereCollider>();
 
         Physics.IgnoreCollision(decoyCollider, playerController, true);
-
 
         Rigidbody decoyBody = decoyInstance.GetComponent<Rigidbody>();
 
         Vector3 launchDirection = (lastMoveDirection + Vector3.up * upwardBias).normalized;
 
         decoyBody.AddForce(launchDirection * throwImpulse, ForceMode.Impulse);
-
 
         remainingDecoys--;
 

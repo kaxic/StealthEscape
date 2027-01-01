@@ -10,22 +10,19 @@ public class EnemyAwarenessHUD : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private SecurityCameraAwareness cameraAwareness;
 
-
     [Header("UI")]
     [SerializeField] private GameObject awarenessGauge;
     [SerializeField] private Image awarenessFill;
     [SerializeField] private TextMeshProUGUI warningText;
 
-
     private EnemyAwareness[] enemyAwarenessComponents;
 
     private bool wasDetected = false;
 
-
     private void Awake()
     {
-        if (enemies == null || enemies.Length == 0 || playerMovement == null || 
-            cameraAwareness == null || awarenessGauge == null || awarenessFill == null || 
+        if (enemies == null || enemies.Length == 0 || playerMovement == null ||
+            cameraAwareness == null || awarenessGauge == null || awarenessFill == null ||
             warningText == null)
         {
             Debug.LogError("EnemyAwarenessHUDの参照が不足しています。", this);
@@ -33,7 +30,6 @@ public class EnemyAwarenessHUD : MonoBehaviour
             enabled = false;
             return;
         }
-
 
         enemyAwarenessComponents = new EnemyAwareness[enemies.Length];
 
@@ -69,7 +65,6 @@ public class EnemyAwarenessHUD : MonoBehaviour
             return;
         }
 
-
         float displayedAwareness = 0f;
         bool isDetected = false;
 
@@ -92,14 +87,12 @@ public class EnemyAwarenessHUD : MonoBehaviour
             isDetected = isDetected || cameraAwareness.IsAtMaximum;
         }
 
-
         if (isDetected && !wasDetected)
         {
             GameSoundEffects.Play(GameSoundType.Alert);
         }
         wasDetected = isDetected;
 
-        
         //警戒度をゲージに反映
         awarenessFill.fillAmount = Mathf.Clamp01(displayedAwareness / EnemyAwareness.MaxAwareness);
 
@@ -121,14 +114,12 @@ public class EnemyAwarenessHUD : MonoBehaviour
             warningText.text = message;
         }
 
-
         //警戒中は黄色、発見したら赤
         Color warningColor = isDetected ? Color.red : Color.yellow;
 
         warningText.color = warningColor;
         awarenessFill.color = warningColor;
     }
-
 
     //ゲージと警戒文字をまとめて切り替える
     private void SetUIVisible(bool visible)

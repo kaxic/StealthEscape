@@ -17,7 +17,6 @@ public class JammerPickup : MonoBehaviour
         }
     }
 
-
     private void OnTriggerEnter(Collider other)
     {
         if (!isActiveAndEnabled || !other.TryGetComponent(out PlayerMovement movement))
@@ -30,8 +29,7 @@ public class JammerPickup : MonoBehaviour
             return;
         }
 
-
-        if (!other.TryGetComponent(out PlayerInventory inventory)) 
+        if (!other.TryGetComponent(out PlayerInventory inventory))
         {
             return;
         }
@@ -40,7 +38,6 @@ public class JammerPickup : MonoBehaviour
         {
             return;
         }
-
 
         gameObject.SetActive(false);
     }
