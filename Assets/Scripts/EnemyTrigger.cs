@@ -36,6 +36,8 @@ public class EnemyTrigger : MonoBehaviour
 
         Debug.Log("GAME OVER!");
 
+        GameSoundEffects.Play(GameSoundType.GameOver);
+
         //プレイヤーの移動を停止
         player.enabled = false;
 

@@ -48,6 +48,13 @@ v0.31では、2体の監視ロボットがそれぞれの経路を巡回しま�
 - プレイ中にEscを押すと、ゲーム内の時間と音声が止まります。RESUMEまたはEscで再開します。
 - ポーズ画面のRESTART GAMEで現在のステージをやり直し、RETURN TO TITLEでタイトルへ戻れます。
 
+## サウンド（v0.36）
+
+- タイトルとステージで別のBGMがループし、ステージには施設の環境音が流れます。
+- 通常移動としゃがみ移動で別の足音を使います。しゃがみ時の音量は通常の半分です。
+- アイテム取得、開錠、ジャマー使用の成功時に効果音が鳴ります。発見、クリア、ゲームオーバーにも通知音があります。
+- ポーズ中はBGM、環境音、効果音も停止し、再開すると音が戻ります。
+
 ## Unityで開く
 
 Unity Hubからこのリポジトリのルートを追加し、Unity 6.3 LTS（6000.3.28f1）で開きます。`Assets/Scenes/MainScene.unity` がメインシーンです。Built-In Render Pipeline、Input System、AI Navigation、TextMeshProを使用しています。
@@ -57,3 +64,8 @@ Windows版を作成する場合は、Build ProfilesでWindowsとx86_64を選択�
 ## 使用素材
 
 キャラクターとアニメーションはKenneyのAnimated Characters Protagonists（CC0）を使用しています。[同梱のライセンス](Assets/Art/Characters/Kenney/License.txt)
+
+### 追加音源の出典（v0.36）
+
+- BGM 2曲、施設の環境音、足音2種は[ChatGPT](https://chatgpt.com/)から取得したWAVです。
+- アイテム取得、開錠、ジャマー使用、警報、クリア、ゲームオーバーの効果音6種は `StealthEscape_v036_SE.zip` から取り込んだWAVです。

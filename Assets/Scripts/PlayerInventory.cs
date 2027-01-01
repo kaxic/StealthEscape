@@ -31,6 +31,8 @@ public class PlayerInventory : MonoBehaviour
 
         Debug.Log("鍵を取得しました。");
 
+        GameSoundEffects.Play(GameSoundType.ItemPickup);
+
         return true;
     }
 
@@ -45,6 +47,8 @@ public class PlayerInventory : MonoBehaviour
         hasJammer = true;
 
         Debug.Log("監視妨害装置を取得しました。");
+
+        GameSoundEffects.Play(GameSoundType.ItemPickup);
 
         return true;
     }

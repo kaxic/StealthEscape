@@ -62,5 +62,7 @@ public class PlayerJammerUser : MonoBehaviour
         playerInventory.TryConsumeJammer();
 
         Debug.Log("監視妨害装置を使用しました。");
+
+        GameSoundEffects.Play(GameSoundType.JammerUse);
     }
 }

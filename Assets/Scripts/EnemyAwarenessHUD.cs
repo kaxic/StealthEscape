@@ -19,6 +19,8 @@ public class EnemyAwarenessHUD : MonoBehaviour
 
     private EnemyAwareness[] enemyAwarenessComponents;
 
+    private bool wasDetected = false;
+
 
     private void Awake()
     {
@@ -55,6 +57,12 @@ public class EnemyAwarenessHUD : MonoBehaviour
 
     private void LateUpdate()
     {
+        //一時停止中はゲーム処理を行わない
+        if (PauseMenu.BlocksGameplay)
+        {
+            return;
+        }
+
         if (!playerMovement.enabled)
         {
             SetUIVisible(false);
@@ -83,6 +91,13 @@ public class EnemyAwarenessHUD : MonoBehaviour
             displayedAwareness = Mathf.Max(displayedAwareness, cameraAwareness.CurrentAwareness);
             isDetected = isDetected || cameraAwareness.IsAtMaximum;
         }
+
+
+        if (isDetected && !wasDetected)
+        {
+            GameSoundEffects.Play(GameSoundType.Alert);
+        }
+        wasDetected = isDetected;
 
         
         //警戒度をゲージに反映

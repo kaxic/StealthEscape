@@ -82,5 +82,7 @@ public class GoalTrigger : MonoBehaviour
 
 
         Debug.Log("ステージをクリアしました。");
+
+        GameSoundEffects.Play(GameSoundType.StageClear);
     }
 }

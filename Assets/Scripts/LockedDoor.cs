@@ -86,6 +86,8 @@ public class LockedDoor : MonoBehaviour
         isOpen = true;
         Debug.Log("DOOR OPENED!");
 
+        GameSoundEffects.Play(GameSoundType.DoorUnlock);
+
         gameObject.SetActive(false);
     }
 }
