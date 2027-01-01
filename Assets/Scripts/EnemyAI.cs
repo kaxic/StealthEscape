@@ -102,6 +102,22 @@ public class EnemyAI : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         enemyVision = GetComponent<EnemyVision>();
         enemyAwareness = GetComponent<EnemyAwareness>();
+
+        if (playerMovement == null || waypoints == null || waypoints.Length == 0)
+        {
+            Debug.LogError("EnemyAIの参照が不足しています。", this);
+            enabled = false;
+            return;
+        }
+
+        //CharacterControllerを取得
+        playerController = playerMovement.GetComponent<CharacterController>();
+        if (playerController == null)
+        {
+            Debug.LogError("PlayerにCharacterControllerがありません。", this);
+            enabled = false;
+            return;
+        }
     }
 
     private void OnEnable()
@@ -130,22 +146,6 @@ public class EnemyAI : MonoBehaviour
 
     private void Start()
     {
-        if (playerMovement == null || waypoints == null || waypoints.Length == 0) 
-        {
-            Debug.LogError("EnemyAIの参照が不足しています。", this);
-            enabled = false;
-            return;
-        }
-
-        //CharacterControllerを取得
-        playerController = playerMovement.GetComponent<CharacterController>();
-        if (playerController == null)
-        {
-            Debug.LogError("PlayerにCharacterControllerがありません。", this);
-            enabled = false;
-            return;
-        }
-
         // シーンでは初期無効。NavMeshSurfaceの登録が完了したStartで起動する。
         agent.enabled = true;
 

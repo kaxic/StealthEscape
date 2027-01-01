@@ -12,12 +12,14 @@ public class KeyDoorHUD : MonoBehaviour
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI keyStatusText;
     [SerializeField] private TextMeshProUGUI doorHintText;
+    [SerializeField] private GameObject objectivePanel;
+    [SerializeField] private TextMeshProUGUI objectiveText;
 
 
     private void Awake()
     {
-        if(playerMovement==null||playerInventory==null||lockedDoor==null
-            || keyStatusText == null || doorHintText == null)
+        if (playerMovement == null || playerInventory == null || lockedDoor == null ||
+            keyStatusText == null || doorHintText == null || objectivePanel == null || objectiveText == null)
         {
             Debug.LogError("KeyDoorHUDの参照が不足しています。", this);
 
@@ -25,58 +27,85 @@ public class KeyDoorHUD : MonoBehaviour
             return;
         }
 
-        SetTextVisible(doorHintText, false);
+        SetVisible(doorHintText.gameObject, false);
     }
 
     private void LateUpdate()
     {
         if (!playerMovement.enabled)
         {
-            SetTextVisible(keyStatusText, false);
-            SetTextVisible(doorHintText, false);
+            SetVisible(keyStatusText.gameObject, false);
+            SetVisible(doorHintText.gameObject, false);
+            SetVisible(objectivePanel, false);
 
             return;
         }
 
-        SetTextVisible(keyStatusText, true);
+        SetVisible(keyStatusText.gameObject, true);
+        SetVisible(objectivePanel, true);
 
 
-        string keyMessage = playerInventory.HasKey ? "KEY: ACQUIRED" : "KEY: NONE";
+        bool hasKey = playerInventory.HasKey;
+        bool isDoorOpen = lockedDoor.IsOpen;
+
+        string keyMessage = hasKey ? "KEY: ACQUIRED" : "KEY: NONE";
         if (keyStatusText.text != keyMessage) 
         {
             keyStatusText.text = keyMessage;
         }
-        keyStatusText.color = playerInventory.HasKey ? Color.green : Color.white;
+        keyStatusText.color = hasKey ? Color.green : Color.white;
 
 
         string doorMessage = null;
-        if (lockedDoor.IsOpen)
+        if (lockedDoor.IsPlayerInRange)
         {
-            doorMessage = "DOOR UNLOCKED";
+            if (isDoorOpen)
+            {
+                doorMessage = "DOOR UNLOCKED";
+            }
+            else
+            {
+                doorMessage = hasKey ? "PRESS E TO UNLOCK" : "KEY REQUIRED";
+            }
         }
-        else if (lockedDoor.IsPlayerInRange)
-        {
-            doorMessage = playerInventory.HasKey ? "PRESS E TO UNLOCK" : "KEY REQUIRED";
-        }
+
 
         bool showHint = doorMessage != null;
-
         if (showHint && doorHintText.text != doorMessage)
         {
             doorHintText.text = doorMessage;
         }
+        doorHintText.color = isDoorOpen ? Color.green : Color.yellow;
 
-        doorHintText.color = lockedDoor.IsOpen ? Color.green : Color.yellow;
+        SetVisible(doorHintText.gameObject, showHint);
 
-        SetTextVisible(doorHintText, showHint);
+
+        string objectiveMessage;
+        if (!hasKey)
+        {
+            objectiveMessage = "OBJECTIVE: FIND THE KEY";
+        }
+        else if (!isDoorOpen)
+        {
+            objectiveMessage = "OBJECTIVE: UNLOCK DOOR (E)";
+        }
+        else
+        {
+            objectiveMessage = "OBJECTIVE: CROUCH TO EXIT";
+        }
+
+        if (objectiveText.text != objectiveMessage)
+        {
+            objectiveText.text = objectiveMessage;
+        }
     }
 
 
-    private void SetTextVisible(TextMeshProUGUI targetText, bool visible)
+    private void SetVisible(GameObject target, bool visible)
     {
-        if (targetText.gameObject.activeSelf != visible)
+        if (target.activeSelf != visible)
         {
-            targetText.gameObject.SetActive(visible);
+            target.SetActive(visible);
         }
     }
 }

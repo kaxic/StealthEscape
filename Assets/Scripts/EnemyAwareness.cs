@@ -95,7 +95,7 @@ public class EnemyAwareness : MonoBehaviour
         //警戒度が最大になった瞬間にログを出す
         if (IsAtMaximum && !wasAtMaximum)
         {
-            Debug.Log("AWARENESS MAX!");
+            Debug.Log("敵の警戒度が最大になりました。");
         }
 
         wasAtMaximum = IsAtMaximum;

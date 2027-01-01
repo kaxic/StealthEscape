@@ -92,12 +92,12 @@ public class PlayerFootsteps : MonoBehaviour
         float hearingRadius = playerMovement.IsCrouching ? crouchHearingRadius : walkHearingRadius;
 
         //デバッグ用
-        string moveType = playerMovement.IsCrouching ? "CROUCH" : "WALK";
+        string moveType = playerMovement.IsCrouching ? "しゃがみ" : "通常";
 
         //ログで足音の発生を確認（デバッグ用）
         if (showDebugLog)
         {
-            Debug.Log("FOOTSTEP [" + moveType + "] " + "Range = " + hearingRadius + " Position = " + footPosition);
+            Debug.Log($"足音（{moveType}）が発生しました。聴覚範囲={hearingRadius} 位置={footPosition}");
         }
 
 

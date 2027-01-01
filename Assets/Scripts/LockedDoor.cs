@@ -73,7 +73,7 @@ public class LockedDoor : MonoBehaviour
 
         if (!playerInventory.HasKey)
         {
-            Debug.Log("DOOR LOCKED - NEED KEY");
+            Debug.Log("扉を開けるには鍵が必要です。");
             return;
         }
 
@@ -84,7 +84,7 @@ public class LockedDoor : MonoBehaviour
     private void OpenDoor()
     {
         isOpen = true;
-        Debug.Log("DOOR OPENED!");
+        Debug.Log("扉を開錠しました。");
 
         GameSoundEffects.Play(GameSoundType.DoorUnlock);
 

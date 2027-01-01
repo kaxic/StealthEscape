@@ -68,7 +68,7 @@ public class EnemyVision : MonoBehaviour
         //視界に入った瞬間だけログを表示
         if (IsDetecting && !wasDetected)
         {
-            Debug.Log("PLAYER IN SIGHT!");
+            Debug.Log("プレイヤーが敵の視界に入りました。");
         }
 
         //現在の発見状態を記録

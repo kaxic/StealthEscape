@@ -110,7 +110,7 @@ public class PlayerDecoyThrower : MonoBehaviour
 
         if (remainingDecoys <= 0)
         {
-            Debug.Log("NO DECOYS LEFT");
+            Debug.Log("囮を所持していません。");
             return;
         }
 
@@ -132,7 +132,7 @@ public class PlayerDecoyThrower : MonoBehaviour
 
         if (blockedOnWay || blockedAtSpawn)
         {
-            Debug.Log("DECOY THROW BLOCKED");
+            Debug.Log("遮蔽物があるため囮を投げられません。");
             return;
         }
 
@@ -154,6 +154,6 @@ public class PlayerDecoyThrower : MonoBehaviour
 
         remainingDecoys--;
 
-        Debug.Log($"DECOY THROWN! Remaining={remainingDecoys}");
+        Debug.Log($"囮を投げました。残り={remainingDecoys}");
     }
 }

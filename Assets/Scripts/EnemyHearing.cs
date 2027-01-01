@@ -16,7 +16,7 @@ public class EnemyHearing : MonoBehaviour
     private void OnEnable()
     {
         //Playerの足音イベントを購読
-        if(playerFootsteps != null)
+        if (playerFootsteps != null)
         {
             playerFootsteps.FootstepOccurred += OnFootstepOccurred;
         }
@@ -24,7 +24,7 @@ public class EnemyHearing : MonoBehaviour
         NoiseEventHub.NoiseEmitted += OnNoiseEmitted;
     }
 
-    private void Start()
+    private void Awake()
     {
         if (playerFootsteps == null)
         {
@@ -53,7 +53,7 @@ public class EnemyHearing : MonoBehaviour
         TryHearSound(soundPosition, hearingRadius, true);
     }
 
-    private void TryHearSound(Vector3 soundPosition,float hearingRadius,bool isDecoy)
+    private void TryHearSound(Vector3 soundPosition, float hearingRadius, bool isDecoy)
     {
         if (hearingRadius <= 0f)
         {
@@ -67,7 +67,7 @@ public class EnemyHearing : MonoBehaviour
         float sqrDistance = toSound.sqrMagnitude;
         float sqrRadius = hearingRadius * hearingRadius;
 
-        if(sqrDistance > sqrRadius)
+        if (sqrDistance > sqrRadius)
         {
             return;
         }
@@ -75,12 +75,8 @@ public class EnemyHearing : MonoBehaviour
 
         if (showDebugLog)
         {
-            string soundType = isDecoy ? "DECOY HEARD!" : "FOOTSTEP HEARD!";
-
-            Debug.Log(soundType +
-                "Distance = " + toSound.magnitude.ToString("F2") +
-                " Range = " + hearingRadius +
-                " Position = " + soundPosition);
+            string soundType = isDecoy ? "囮の音" : "足音";
+            Debug.Log($"{soundType}を聞きました。距離={toSound.magnitude:F2} 聴覚範囲={hearingRadius} 位置={soundPosition}");
         }
 
 

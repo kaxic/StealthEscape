@@ -51,7 +51,7 @@ public class NoiseDecoy : MonoBehaviour
         }
 
 
-        Debug.Log("DECOY DESPAWNED!");
+        Debug.Log("囮が消滅しました。");
 
         Destroy(gameObject);
         enabled = false;
@@ -90,17 +90,12 @@ public class NoiseDecoy : MonoBehaviour
 
         Vector3 impactPosition = collision.GetContact(0).point;
 
-        Debug.Log(
-            $"DECOY IMPACT! Surface={collision.gameObject.name}, " +
-            $"Position={impactPosition}");
+        Debug.Log($"囮が衝突しました。衝突対象={collision.gameObject.name} 位置={impactPosition}");
 
 
         NoiseEventHub.EmitNoise(impactPosition, hearingRadius);
 
-        Debug.Log(
-            $"DECOY NOISE EMITTED! " +
-            $"Radius={hearingRadius} " +
-            $"Position={impactPosition}");
+        Debug.Log($"囮の音を通知しました。聴覚範囲={hearingRadius} 位置={impactPosition}");
 
 
         AudioClip clip = audioSource == null ? null : audioSource.clip;

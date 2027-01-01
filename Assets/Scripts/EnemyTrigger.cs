@@ -2,13 +2,13 @@ using UnityEngine;
 
 public class EnemyTrigger : MonoBehaviour
 {
-    //
+    [Header("References")]
     [SerializeField] private GameObject gameOverPanel;
 
     //ゲームオーバーになったかどうかを判定
     private bool isGameOver = false;
 
-    private void Start()
+    private void Awake()
     {
         //ゲーム開始時はゲームオーバーパネルを非表示
         if (gameOverPanel != null)
@@ -26,7 +26,7 @@ public class EnemyTrigger : MonoBehaviour
         }
 
         //接触したオブジェクトがプレイヤーかどうかを判定
-        if(!other.TryGetComponent(out PlayerMovement player) || !player.enabled)
+        if (!other.TryGetComponent(out PlayerMovement player) || !player.enabled)
         {
             return;
         }
@@ -34,7 +34,7 @@ public class EnemyTrigger : MonoBehaviour
         //ゲームオーバーにする
         isGameOver = true;
 
-        Debug.Log("GAME OVER!");
+        Debug.Log("プレイヤーが捕まりました。");
 
         GameSoundEffects.Play(GameSoundType.GameOver);
 
