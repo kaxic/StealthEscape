@@ -2,7 +2,7 @@
 
 監視ロボットとカメラの目をかいくぐり、研究施設から脱出する3Dステルスゲームです。2つのステージそれぞれで鍵を拾い、扉を開け、低い通路をしゃがんで出口へ向かいます。
 
-[Windows版のリリースページ](https://github.com/kaxic/StealthEscape/releases/tag/v1.0.1) · [Windows x64版 ZIP](https://github.com/kaxic/StealthEscape/releases/download/v1.0.1/StealthEscape_v1.0.1_Windows_x64.zip)
+[Windows版のリリースページ](https://github.com/kaxic/StealthEscape/releases/tag/v1.0.2) · [Windows x64版 ZIP](https://github.com/kaxic/StealthEscape/releases/download/v1.0.2/StealthEscape_v1.0.2_Windows_x64.zip)
 
 ![タイトル画面](docs/screenshots/Title.png)
 
@@ -47,7 +47,7 @@
 
 Unity Hubでリポジトリのルートを追加し、Unity 6000.3.28f1で開きます。`Assets/Scenes/TitleScene.unity` を開くとタイトルからプレイできます。
 
-Windows版をビルドする場合は、Build ProfilesでWindows x86_64を選択し、`TitleScene`、`MainScene`、`Stage02` をこの順で有効にします。
+Windows版をビルドする場合は、Build ProfilesでWindows x86_64を選択し、`TitleScene`、`Stage01`、`Stage02` をこの順で有効にします。
 
 ## 使用素材とライセンス
 

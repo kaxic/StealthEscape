@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class TitleMenu : MonoBehaviour
 {
-    private const string FirstStageSceneName = "MainScene";
+    private const string FirstStageSceneName = "Stage01";
 
     private bool isLoading = false;
 
@@ -16,7 +16,7 @@ public class TitleMenu : MonoBehaviour
 
         if (!Application.CanStreamedLevelBeLoaded(FirstStageSceneName))
         {
-            Debug.LogError("MainSceneがビルド対象に登録されていません。", this);
+            Debug.LogError($"{FirstStageSceneName}がビルド対象に登録されていません。", this);
 
             return;
         }

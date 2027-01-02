@@ -1,5 +1,7 @@
 using UnityEngine;
 
+[RequireComponent(typeof(BoxCollider))]
+[RequireComponent(typeof(Rigidbody))]
 public class EnemyTrigger : MonoBehaviour
 {
     [Header("References")]
@@ -13,6 +15,17 @@ public class EnemyTrigger : MonoBehaviour
         if (gameOverPanel == null)
         {
             Debug.LogError("GameOverPanelが設定されていません。", this);
+            enabled = false;
+            return;
+        }
+
+        BoxCollider enemyCollider = GetComponent<BoxCollider>();
+        Rigidbody enemyBody = GetComponent<Rigidbody>();
+
+        if (!enemyCollider.enabled || !enemyCollider.isTrigger || !enemyBody.isKinematic)
+        {
+            Debug.LogError("敵には、有効なトリガーとキネマティックなRigidbodyが必要です。", this);
+
             enabled = false;
             return;
         }
