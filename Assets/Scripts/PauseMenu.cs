@@ -7,11 +7,11 @@ using UnityEngine.UI;
 public class PauseMenu : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private NavMeshAgent[] enemyAgents;
+    [SerializeField, HideInInspector] private NavMeshAgent[] enemyAgents;
 
     [Header("UI")]
-    [SerializeField] private GameObject pausePanel;
-    [SerializeField] private Button resumeButton;
+    [SerializeField, HideInInspector] private GameObject pausePanel;
+    [SerializeField, HideInInspector] private Button resumeButton;
 
     public static bool IsPaused { get; private set; }
 
@@ -24,6 +24,13 @@ public class PauseMenu : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            enemyAgents = stage.EnemyAgents;
+            pausePanel = stage.PausePanel;
+            resumeButton = stage.ResumeButton;
+        }
+
         if (pausePanel == null || resumeButton == null ||
             enemyAgents == null || enemyAgents.Length == 0)
         {

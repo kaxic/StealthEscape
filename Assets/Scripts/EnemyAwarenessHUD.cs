@@ -6,9 +6,9 @@ using TMPro;
 public class EnemyAwarenessHUD : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private EnemyAI[] enemies;
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private SecurityCameraAwareness cameraAwareness;
+    [SerializeField, HideInInspector] private EnemyAI[] enemies;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private SecurityCameraAwareness cameraAwareness;
 
     [Header("UI")]
     [SerializeField] private GameObject awarenessGauge;
@@ -21,6 +21,13 @@ public class EnemyAwarenessHUD : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+            enemies = stage.Enemies;
+            cameraAwareness = stage.CameraAwareness;
+        }
+
         if (enemies == null || enemies.Length == 0 || playerMovement == null ||
             cameraAwareness == null || awarenessGauge == null || awarenessFill == null ||
             warningText == null)

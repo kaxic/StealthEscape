@@ -4,8 +4,8 @@ using UnityEngine.InputSystem;
 public class LockedDoor : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private PlayerInventory playerInventory;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerInventory playerInventory;
 
     [Header("Interaction")]
     [SerializeField, Min(0.1f)] private float interactionDistance = 2f;
@@ -31,6 +31,12 @@ public class LockedDoor : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+            playerInventory = stage.Inventory;
+        }
+
         if (playerMovement == null || playerInventory == null)
         {
             Debug.LogError("LockedDoorのPlayer参照が不足しています。", this);

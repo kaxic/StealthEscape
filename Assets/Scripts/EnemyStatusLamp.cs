@@ -5,7 +5,7 @@ public class EnemyStatusLamp : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Renderer statusLamp;
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Materials")]
     [SerializeField] private Material patrolMaterial;
@@ -16,6 +16,11 @@ public class EnemyStatusLamp : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         enemyAI = GetComponent<EnemyAI>();
 
         if (statusLamp == null || playerMovement == null ||

@@ -7,13 +7,18 @@ using UnityEngine.InputSystem;
 public class PlayerJammerUser : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private SecurityCameraShutdown cameraShutdown;
+    [SerializeField, HideInInspector] private SecurityCameraShutdown cameraShutdown;
 
     private PlayerMovement playerMovement;
     private PlayerInventory playerInventory;
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            cameraShutdown = stage.CameraShutdown;
+        }
+
         playerMovement = GetComponent<PlayerMovement>();
         playerInventory = GetComponent<PlayerInventory>();
 

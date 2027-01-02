@@ -5,13 +5,18 @@ using UnityEngine;
 public class EnemyTrigger : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private GameObject gameOverPanel;
+    [SerializeField, HideInInspector] private GameObject gameOverPanel;
 
     //ゲームオーバーになったかどうかを判定
     private bool isGameOver = false;
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            gameOverPanel = stage.GameOverPanel;
+        }
+
         if (gameOverPanel == null)
         {
             Debug.LogError("GameOverPanelが設定されていません。", this);

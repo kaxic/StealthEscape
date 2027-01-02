@@ -3,7 +3,7 @@ using UnityEngine;
 public class SecurityCameraScan : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Scan")]
     [SerializeField, Range(0f, 180f)] private float scanAngle = 45f;
@@ -15,6 +15,11 @@ public class SecurityCameraScan : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         if (playerMovement == null)
         {
             Debug.LogError("Playerが設定されていません。", this);

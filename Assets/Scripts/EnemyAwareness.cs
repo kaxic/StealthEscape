@@ -8,7 +8,7 @@ public class EnemyAwareness : MonoBehaviour
     public const float MaxAwareness = 100f;
 
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Awareness")]
     [SerializeField, Min(0f)] private float increasePerSecond = 66.67f;
@@ -31,6 +31,11 @@ public class EnemyAwareness : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         enemyVision = GetComponent<EnemyVision>();
 
         if (playerMovement == null)

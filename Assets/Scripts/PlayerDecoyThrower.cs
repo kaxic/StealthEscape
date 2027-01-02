@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(PlayerMovement))]
-[RequireComponent (typeof(CharacterController))]
+[RequireComponent(typeof(CharacterController))]
 public class PlayerDecoyThrower : MonoBehaviour
 {
     [Header("References")]
@@ -13,8 +13,6 @@ public class PlayerDecoyThrower : MonoBehaviour
 
     [Header("Runtime Debug")]
     [SerializeField] private int remainingDecoys;
-
-    public int RemainingDecoys => remainingDecoys;
 
     [Header("Throw Settings")]
     [SerializeField, Min(0.01f)] private float throwImpulse = 1.2f;
@@ -30,6 +28,8 @@ public class PlayerDecoyThrower : MonoBehaviour
     private CharacterController playerController;
 
     private Vector3 lastMoveDirection;
+
+    public int RemainingDecoys => remainingDecoys;
 
     private void Awake()
     {

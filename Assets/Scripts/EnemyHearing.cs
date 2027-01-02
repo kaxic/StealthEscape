@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemyHearing : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerFootsteps playerFootsteps;
+    [SerializeField, HideInInspector] private PlayerFootsteps playerFootsteps;
 
     [Header("Debug")]
     [SerializeField] private bool showDebugLog = true;
@@ -25,6 +25,11 @@ public class EnemyHearing : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerFootsteps = stage.Footsteps;
+        }
+
         if (playerFootsteps == null)
         {
             Debug.LogWarning("EnemyHearingにPlayerFootstepsが設定されていません。", this);

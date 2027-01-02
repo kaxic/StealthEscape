@@ -7,8 +7,8 @@ public class SecurityCameraAwareness : MonoBehaviour
     public const float MaxAwareness = EnemyAwareness.MaxAwareness;
 
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private EnemyAI[] enemies;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private EnemyAI[] enemies;
 
     [Header("Awareness")]
     [SerializeField, Min(0f)] private float increasePerSecond = 66.67f;
@@ -28,6 +28,12 @@ public class SecurityCameraAwareness : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+            enemies = stage.Enemies;
+        }
+
         cameraVision = GetComponent<SecurityCameraVision>();
 
         if (playerMovement == null || enemies == null || enemies.Length == 0)

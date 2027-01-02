@@ -4,7 +4,7 @@ public class EnemyVision : MonoBehaviour
 {
     [Header("References")]
     //プレイヤーへの参照
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Vision")]
     //発見できる最大距離
@@ -24,6 +24,11 @@ public class EnemyVision : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         IsDetecting = false;
 
         //Playerの参照を確認

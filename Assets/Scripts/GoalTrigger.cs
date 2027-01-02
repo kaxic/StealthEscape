@@ -5,8 +5,8 @@ using UnityEngine;
 public class GoalTrigger : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private GameObject clearPanel;
-    [SerializeField] private LockedDoor lockedDoor;
+    [SerializeField, HideInInspector] private GameObject clearPanel;
+    [SerializeField, HideInInspector] private LockedDoor lockedDoor;
 
     private bool isCleared = false;
 
@@ -14,6 +14,12 @@ public class GoalTrigger : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            clearPanel = stage.ClearPanel;
+            lockedDoor = stage.Door;
+        }
+
         if (clearPanel == null || lockedDoor == null)
         {
             Debug.LogError("GoalTriggerの参照が不足しています。", this);

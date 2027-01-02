@@ -11,17 +11,17 @@ public class GameSceneController : MonoBehaviour
     private const int FirstStageBuildIndex = 1;
 
     [Header("References")]
-    [SerializeField] private GoalTrigger goalTrigger;
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private GoalTrigger goalTrigger;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("UI")]
-    [SerializeField] private TextMeshProUGUI stageLabel;
+    [SerializeField, HideInInspector] private TextMeshProUGUI stageLabel;
 
     [Header("Result UI")]
-    [SerializeField] private TextMeshProUGUI resultKicker;
-    [SerializeField] private TextMeshProUGUI resultTitle;
-    [SerializeField] private TextMeshProUGUI resultDescription;
-    [SerializeField] private TextMeshProUGUI resultRestart;
+    [SerializeField, HideInInspector] private TextMeshProUGUI resultKicker;
+    [SerializeField, HideInInspector] private TextMeshProUGUI resultTitle;
+    [SerializeField, HideInInspector] private TextMeshProUGUI resultDescription;
+    [SerializeField, HideInInspector] private TextMeshProUGUI resultRestart;
 
     private PauseMenu pauseMenu;
 
@@ -31,6 +31,17 @@ public class GameSceneController : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            goalTrigger = stage.Goal;
+            playerMovement = stage.Player;
+            stageLabel = stage.StageLabel;
+            resultKicker = stage.ResultKicker;
+            resultTitle = stage.ResultTitle;
+            resultDescription = stage.ResultDescription;
+            resultRestart = stage.ResultRestart;
+        }
+
         pauseMenu = GetComponent<PauseMenu>();
 
         if (goalTrigger == null || playerMovement == null || stageLabel == null ||

@@ -4,8 +4,8 @@ using TMPro;
 public class DecoyHUD : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private PlayerDecoyThrower playerDecoyThrower;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerDecoyThrower playerDecoyThrower;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI decoyCountText;
@@ -15,6 +15,12 @@ public class DecoyHUD : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+            playerDecoyThrower = stage.DecoyThrower;
+        }
+
         if (playerMovement == null || playerDecoyThrower == null ||
             decoyCountText == null || decoyThrowHintText == null)
         {

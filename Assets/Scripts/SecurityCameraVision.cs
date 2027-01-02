@@ -4,7 +4,7 @@ using UnityEngine;
 public class SecurityCameraVision : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Vision")]
     [SerializeField, Min(0f)] private float viewDistance = 8f;
@@ -18,6 +18,11 @@ public class SecurityCameraVision : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         if (playerMovement == null)
         {
             Debug.LogError("Playerが設定されていません。", this);

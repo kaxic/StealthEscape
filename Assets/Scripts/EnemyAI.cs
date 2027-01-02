@@ -17,7 +17,7 @@ public class EnemyAI : MonoBehaviour
 
     [Header("References")]
     [SerializeField] private Transform[] waypoints;
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Movement")]
     [SerializeField, Min(0f)] private float patrolSpeed = 2f;
@@ -90,6 +90,11 @@ public class EnemyAI : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         agent = GetComponent<NavMeshAgent>();
         enemyVision = GetComponent<EnemyVision>();
         enemyAwareness = GetComponent<EnemyAwareness>();

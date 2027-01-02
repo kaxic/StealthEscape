@@ -6,7 +6,7 @@ using UnityEngine;
 public class SecurityCameraShutdown : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Shutdown")]
     [SerializeField, Min(0.1f)] private float shutdownDuration = 5f;
@@ -22,6 +22,11 @@ public class SecurityCameraShutdown : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         cameraScan = GetComponent<SecurityCameraScan>();
         cameraVision = GetComponent<SecurityCameraVision>();
 

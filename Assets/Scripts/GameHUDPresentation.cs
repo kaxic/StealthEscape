@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 public class GameHUDPresentation : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Background Panels")]
     [SerializeField] private GameObject equipmentPanel;
@@ -23,6 +23,11 @@ public class GameHUDPresentation : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         if (playerMovement == null || equipmentPanel == null || alertPanel == null ||
             doorHintPanel == null || debugPanel == null || awarenessGauge == null ||
             doorHintText == null || enemyStateText == null)

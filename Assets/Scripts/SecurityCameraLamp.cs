@@ -7,7 +7,7 @@ public class SecurityCameraLamp : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Renderer lensRenderer;
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
 
     [Header("Materials")]
     [SerializeField] private Material normalMaterial;
@@ -20,6 +20,11 @@ public class SecurityCameraLamp : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         cameraAwareness = GetComponent<SecurityCameraAwareness>();
         cameraShutdown = GetComponent<SecurityCameraShutdown>();
 

@@ -4,9 +4,9 @@ using TMPro;
 public class JammerHUD : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private PlayerInventory playerInventory;
-    [SerializeField] private SecurityCameraShutdown cameraShutdown;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerInventory playerInventory;
+    [SerializeField, HideInInspector] private SecurityCameraShutdown cameraShutdown;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI jammerCountText;
@@ -17,6 +17,13 @@ public class JammerHUD : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+            playerInventory = stage.Inventory;
+            cameraShutdown = stage.CameraShutdown;
+        }
+
         if (playerMovement == null || playerInventory == null || cameraShutdown == null ||
             jammerCountText == null || jammerStatusText == null)
         {

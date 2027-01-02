@@ -5,7 +5,7 @@ using TMPro;
 public class EnemyStateDisplay : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private EnemyAI[] enemies;
+    [SerializeField, HideInInspector] private EnemyAI[] enemies;
 
     private TextMeshProUGUI stateText;
 
@@ -14,6 +14,11 @@ public class EnemyStateDisplay : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            enemies = stage.Enemies;
+        }
+
         stateText = GetComponent<TextMeshProUGUI>();
 
         if (enemies == null || enemies.Length == 0)

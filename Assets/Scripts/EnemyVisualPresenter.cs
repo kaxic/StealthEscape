@@ -6,7 +6,7 @@ using UnityEngine.AI;
 public class EnemyVisualPresenter : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
     [SerializeField] private Animator characterAnimator;
 
     [Header("Animation Settings")]
@@ -19,6 +19,11 @@ public class EnemyVisualPresenter : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+        }
+
         enemyAI = GetComponent<EnemyAI>();
         agent = GetComponent<NavMeshAgent>();
 

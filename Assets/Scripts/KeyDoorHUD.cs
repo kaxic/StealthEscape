@@ -4,9 +4,9 @@ using TMPro;
 public class KeyDoorHUD : MonoBehaviour
 {
     [Header("References")]
-    [SerializeField] private PlayerMovement playerMovement;
-    [SerializeField] private PlayerInventory playerInventory;
-    [SerializeField] private LockedDoor lockedDoor;
+    [SerializeField, HideInInspector] private PlayerMovement playerMovement;
+    [SerializeField, HideInInspector] private PlayerInventory playerInventory;
+    [SerializeField, HideInInspector] private LockedDoor lockedDoor;
 
     [Header("UI")]
     [SerializeField] private TextMeshProUGUI keyStatusText;
@@ -16,6 +16,13 @@ public class KeyDoorHUD : MonoBehaviour
 
     private void Awake()
     {
+        if (StageContext.TryGet(this, out StageContext stage))
+        {
+            playerMovement = stage.Player;
+            playerInventory = stage.Inventory;
+            lockedDoor = stage.Door;
+        }
+
         if (playerMovement == null || playerInventory == null || lockedDoor == null ||
             keyStatusText == null || doorHintText == null || objectivePanel == null || objectiveText == null)
         {
